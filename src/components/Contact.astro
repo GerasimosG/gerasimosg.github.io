@@ -10,8 +10,28 @@ import { contact, profile } from "../data/profile";
     </header>
 
     <div class="contact-copy">
-      <p class="contact-lead">{profile.summary}</p>
+      <div class="about-copy">
+        {profile.about.map((paragraph, index) => (
+          <p class={index === 0 ? "contact-lead" : undefined}>{paragraph}</p>
+        ))}
+      </div>
+      <aside class="personal-note" aria-labelledby="personal-note-title">
+        <p class="eyebrow" id="personal-note-title">Beyond the work</p>
+        <p>{profile.personalNote.text}</p>
+      </aside>
+      <div class="collaboration-panel">
+        <h3>Where I can contribute</h3>
+        <div class="collaboration-list">
+          {contact.collaborationAreas.map((area) => (
+            <article>
+              <h4>{area.title}</h4>
+              <p>{area.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
       <p>{contact.introduction}</p>
+      <p class="contact-note"><strong>Useful first context</strong>{contact.firstMessageNote}</p>
       <div class="contact-links" aria-label="Contact links">
         {contact.links.map((link) => {
           const isResume = link.label === "Résumé";

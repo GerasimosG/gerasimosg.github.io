@@ -40,4 +40,17 @@ const { technicalProfile } = Astro.props;
       </dd>
     </div>
   </dl>
+
+  <div class="capability-panel">
+    <p class="eyebrow">End-to-end capability</p>
+    <h3>What I do across the system</h3>
+    <dl class="capability-list">
+      {technicalProfile.capabilities.map((capability) => (
+        <div>
+          <dt>{capability.title}</dt>
+          <dd>{capability.description}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
 </aside>

@@ -28,6 +28,7 @@ const approvedProvenanceIds = [
   "UNI-CV-001",
   "PHD-CV-001",
   "PHD-USER-001",
+  "PERSONAL-USER-001",
   "PROFILE-PUBLIC-001",
   "EXP-CV-001",
 ] as const;
@@ -57,6 +58,7 @@ function collectProvenanceIds(): string[] {
     ...projects.flatMap((project) => [
       ...project.provenanceIds,
       ...project.methodology.flatMap((block) => block.provenanceIds),
+      ...project.engineeringDecisions.flatMap((block) => block.provenanceIds),
       ...project.evidence.flatMap((item) => item.provenanceIds),
     ]),
     ...profile.provenanceIds,
@@ -109,6 +111,80 @@ describe("public content contract", () => {
         0,
       );
     }
+  });
+
+  test("gives every project contribution, system-flow, engineering-decision, and boundary depth", () => {
+    for (const project of projects) {
+      expectNonEmpty(project.contribution, `${project.title}: contribution`);
+      expect(project.systemFlow.length, `${project.title}: system flow`).toBeGreaterThanOrEqual(3);
+      for (const stage of project.systemFlow) {
+        expectNonEmpty(stage, `${project.title}: system-flow stage`);
+      }
+      expect(
+        project.engineeringDecisions.length,
+        `${project.title}: engineering decisions`,
+      ).toBeGreaterThanOrEqual(2);
+      for (const decision of project.engineeringDecisions) {
+        expectNonEmpty(decision.heading, `${project.title}: decision heading`);
+        expectNonEmpty(decision.body, `${project.title}: decision body`);
+      }
+      expectNonEmpty(project.boundary, `${project.title}: boundary`);
+    }
+  });
+
+  test("requires meaningful depth in profile, experience, education, principles, and contact", () => {
+    expect(profile.capabilities.length, "profile capabilities").toBeGreaterThanOrEqual(4);
+    for (const capability of profile.capabilities) {
+      expectNonEmpty(capability.title, "capability title");
+      expectNonEmpty(capability.description, `${capability.title}: capability description`);
+    }
+    expect(profile.about.length, "About paragraphs").toBeGreaterThanOrEqual(2);
+    for (const paragraph of profile.about) {
+      expectNonEmpty(paragraph, "About paragraph");
+    }
+    expectNonEmpty(profile.personalNote.text, "personal note");
+    expect(profile.personalNote.provenanceIds).toContain("PERSONAL-USER-001");
+    for (const principle of profile.workingPrinciples) {
+      expect(principle.practices.length, `${principle.title}: practices`).toBeGreaterThanOrEqual(2);
+      for (const practice of principle.practices) {
+        expectNonEmpty(practice, `${principle.title}: practice`);
+      }
+    }
+
+    for (const entry of experience) {
+      expectNonEmpty(entry.contribution, `${entry.role}: contribution`);
+      expect(entry.focusAreas.length, `${entry.role}: focus areas`).toBeGreaterThanOrEqual(3);
+      expect(entry.highlights.length, `${entry.role}: highlights`).toBeGreaterThanOrEqual(3);
+    }
+
+    for (const entry of education) {
+      expect(entry.focusAreas.length, `${entry.programme}: focus areas`).toBeGreaterThanOrEqual(3);
+      expectNonEmpty(entry.selectedWork, `${entry.programme}: selected work`);
+    }
+
+    expect(contact.collaborationAreas.length, "collaboration areas").toBeGreaterThanOrEqual(3);
+    for (const area of contact.collaborationAreas) {
+      expectNonEmpty(area.title, "collaboration-area title");
+      expectNonEmpty(area.description, `${area.title}: collaboration-area description`);
+    }
+    expectNonEmpty(contact.firstMessageNote, "first-message note");
+  });
+
+  test("maps expansion families to their complete reviewed provenance unions", () => {
+    const projectsBySlug = new Map(projects.map((project) => [project.slug, project]));
+
+    expect(projectsBySlug.get("agtf-low-order-flow-models")?.provenanceIds).toEqual(
+      expect.arrayContaining(["AGTF-REPORT-001", "EXP-CV-001"]),
+    );
+    expect(projectsBySlug.get("hybrid-pv-digital-twin")?.provenanceIds).toEqual(
+      expect.arrayContaining(["PV-REPORT-001", "EXP-CV-001"]),
+    );
+    expect(projectsBySlug.get("university-engineering-projects")?.provenanceIds).toEqual(
+      expect.arrayContaining(["UNI-CV-001", "EXP-CV-001"]),
+    );
+    expect(contact.provenanceIds).toEqual(
+      expect.arrayContaining(["PROFILE-PUBLIC-001", "EXP-CV-001"]),
+    );
   });
 
   test("keeps the public claim manifest opaque, reviewed, and field-limited", () => {

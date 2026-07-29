@@ -30,6 +30,39 @@ test.describe("Phase C responsive and accessible interface", () => {
     );
   });
 
+  test("renders substantive detail in every non-project section", async ({ page }) => {
+    await page.goto("/");
+
+    await expect(page.locator(".capability-list > div")).toHaveCount(4);
+    await expect(page.locator(".timeline-entry .entry-contribution")).toHaveCount(3);
+    await expect(page.locator(".timeline-entry .focus-list li")).toHaveCount(11);
+    await expect(page.locator(".education-entry .education-focus-list li")).toHaveCount(12);
+    await expect(page.locator(".education-entry .selected-work")).toHaveCount(3);
+    await expect(page.locator(".principles-grid .principle-practices li")).toHaveCount(8);
+    await expect(page.locator(".collaboration-list > article")).toHaveCount(3);
+    await expect(page.locator(".personal-note")).toContainText("arthouse films and series");
+    await expect(page.locator(".personal-note")).toContainText("Olympiacos");
+    await expect(page.locator(".personal-note")).toContainText("former amateur footballer");
+    await expect(page.locator(".contact-note")).toBeVisible();
+  });
+
+  test("keeps engineering-decision grids free of empty background tiles", async ({ page }) => {
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.goto("/");
+
+    const firstProject = page.locator("details.project-disclosure").first();
+    await firstProject.locator(":scope > summary").click();
+    await expect(firstProject).toHaveAttribute("open", "");
+    await expect(firstProject.locator(".decision-list")).toHaveCSS(
+      "background-color",
+      "rgba(0, 0, 0, 0)",
+    );
+    await expect(firstProject.locator(".decision-block").first()).toHaveCSS(
+      "border-top-style",
+      "solid",
+    );
+  });
+
   test("keeps the desktop Experience heading on one line", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 1200 });
     await page.goto("/");

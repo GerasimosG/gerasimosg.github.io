@@ -4,21 +4,19 @@ import type { Project } from "../data/projects";
 interface Props {
   project: Project;
   index: number;
-  initiallyOpen?: boolean;
   featured?: boolean;
 }
 
 const {
   project,
   index,
-  initiallyOpen = false,
   featured = false,
 } = Astro.props;
 const projectNumber = String(index + 1).padStart(2, "0");
 const isUniversityProject = project.slug === "university-engineering-projects";
 ---
 
-<details class="project-disclosure" open={initiallyOpen}>
+<details class="project-disclosure">
   <summary>
     <span class="project-index" aria-hidden="true">{projectNumber}</span>
     <span class="project-summary-copy">
@@ -56,6 +54,18 @@ const isUniversityProject = project.slug === "university-engineering-projects";
         <p>{project.problem}</p>
       </section>
 
+      <section class="case-block case-contribution">
+        <h4>My contribution</h4>
+        <p>{project.contribution}</p>
+      </section>
+
+      <section class="case-block case-flow">
+        <h4>System flow</h4>
+        <ol class="system-flow">
+          {project.systemFlow.map((stage) => <li>{stage}</li>)}
+        </ol>
+      </section>
+
       <section class="case-block case-methodology">
         <h4>Methodology</h4>
         <div class="method-list">
@@ -63,6 +73,18 @@ const isUniversityProject = project.slug === "university-engineering-projects";
             <div class={isUniversityProject ? "method-row" : "method-block"}>
               <h5>{method.heading}</h5>
               <p>{method.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="case-block case-decisions">
+        <h4>Engineering decisions</h4>
+        <div class="decision-list">
+          {project.engineeringDecisions.map((decision) => (
+            <div class="decision-block">
+              <h5>{decision.heading}</h5>
+              <p>{decision.body}</p>
             </div>
           ))}
         </div>
@@ -76,6 +98,11 @@ const isUniversityProject = project.slug === "university-engineering-projects";
       <section class="case-block case-result">
         <h4>Result</h4>
         <p>{project.result}</p>
+      </section>
+
+      <section class="case-block case-boundary">
+        <h4>Boundary</h4>
+        <p>{project.boundary}</p>
       </section>
 
       <section class="case-block case-evidence">

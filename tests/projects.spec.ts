@@ -8,7 +8,17 @@ const projectTitles = [
   "PhD Research: ML for Turbulent Reacting Flows",
 ] as const;
 
-const requiredFields = ["Problem", "Methodology", "Validation", "Result", "Evidence"] as const;
+const requiredFields = [
+  "Problem",
+  "My contribution",
+  "System flow",
+  "Methodology",
+  "Engineering decisions",
+  "Validation",
+  "Result",
+  "Boundary",
+  "Evidence",
+] as const;
 
 test.describe("selected systems", () => {
   test("renders the five native disclosures in the audited order", async ({ page }) => {
@@ -17,7 +27,7 @@ test.describe("selected systems", () => {
     const projects = page.locator("#projects details.project-disclosure");
     await expect(projects).toHaveCount(5);
     await expect(projects.locator(":scope > summary h3")).toHaveText(projectTitles);
-    await expect(projects.first()).toHaveAttribute("open", "");
+    await expect(projects.first()).not.toHaveAttribute("open", "");
     await expect(projects.locator(":scope > summary")).toHaveCount(5);
   });
 
@@ -67,6 +77,7 @@ test.describe("selected systems", () => {
     ]);
 
     const energyProject = page.locator("#projects details.project-disclosure").first();
+    await energyProject.locator(":scope > summary").click();
     await expect(
       energyProject.getByRole("link", { name: "Open the Energy Algorithms public repository" }),
     ).toHaveAttribute(

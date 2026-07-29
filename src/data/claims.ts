@@ -5,6 +5,7 @@ export const approvedProvenanceIds = [
   "UNI-CV-001",
   "PHD-CV-001",
   "PHD-USER-001",
+  "PERSONAL-USER-001",
   "PROFILE-PUBLIC-001",
   "EXP-CV-001",
 ] as const;
@@ -59,6 +60,13 @@ export const claims = [
     statement:
       "The PhD research included an automated feature-selection technique for identifying compact, informative feature sets.",
     provenanceId: "PHD-USER-001",
+    reviewedOn: "2026-07-29",
+  },
+  {
+    id: "personal-profile",
+    statement:
+      "The About section may include the user-approved personal note about arthouse film and series, Olympiacos, and former amateur football experience.",
+    provenanceId: "PERSONAL-USER-001",
     reviewedOn: "2026-07-29",
   },
   {

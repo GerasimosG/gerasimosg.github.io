@@ -16,6 +16,9 @@ import { profile } from "../data/profile";
           <span class="principle-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
           <h3>{principle.title}</h3>
           <p>{principle.description}</p>
+          <ul class="principle-practices">
+            {principle.practices.map((practice) => <li>{practice}</li>)}
+          </ul>
         </li>
       ))}
     </ol>

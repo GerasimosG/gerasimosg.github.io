@@ -23,6 +23,10 @@ const { entries } = Astro.props;
           <h3>{entry.programme}</h3>
           <p class="institution">{entry.institution}</p>
           <p>{entry.detail}</p>
+          <ul class="education-focus-list" role="list" aria-label={`${entry.programme} focus areas`}>
+            {entry.focusAreas.map((focus) => <li>{focus}</li>)}
+          </ul>
+          <p class="selected-work"><strong>Selected work</strong>{entry.selectedWork}</p>
         </article>
       ))}
     </div>
