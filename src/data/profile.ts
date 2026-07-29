@@ -25,6 +25,28 @@ export const profile = {
     "State estimation",
   ],
   coreStack: ["Python", "PyTorch", "Git", "Linux", "Docker"],
+  workingPrinciples: [
+    {
+      title: "Respect time",
+      description:
+        "Use chronological evaluation, leakage gaps, and backtesting rather than shuffled splits for time-dependent systems.",
+    },
+    {
+      title: "Earn complexity",
+      description:
+        "Establish transparent physical and statistical baselines before introducing more complex model architectures.",
+    },
+    {
+      title: "Validate the whole system",
+      description:
+        "Combine numerical, physical, and software checks so a model is judged by more than one aggregate score.",
+    },
+    {
+      title: "State the boundary",
+      description:
+        "Make assumptions, limitations, reproducibility steps, tests, and delivery constraints explicit.",
+    },
+  ],
   provenanceIds: ["EXP-CV-001", "PROFILE-PUBLIC-001"],
 } as const;
 

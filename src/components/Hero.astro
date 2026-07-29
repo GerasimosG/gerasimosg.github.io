@@ -1,0 +1,28 @@
+---
+import { contact, profile } from "../data/profile";
+import TechnicalProfile from "./TechnicalProfile.astro";
+
+const github = contact.links.find((link) => link.label === "GitHub");
+if (!github) {
+  throw new Error("Approved GitHub profile link is missing");
+}
+---
+
+<section class="hero section" aria-label="Introduction">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="status-line"><span aria-hidden="true"></span>{profile.role}</p>
+      <h1>{profile.headline}</h1>
+      <p class="hero-summary">{profile.summary}</p>
+      <div class="action-row" aria-label="Portfolio actions">
+        <a class="button button-primary" href="#projects">View work</a>
+        <a class="button" href="/resume/">Résumé</a>
+        <a class="text-action" href={github.url} target="_blank" rel="noopener noreferrer">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <TechnicalProfile technicalProfile={profile} />
+  </div>
+</section>

@@ -1,0 +1,104 @@
+---
+import type { Project } from "../data/projects";
+
+interface Props {
+  project: Project;
+  index: number;
+  initiallyOpen?: boolean;
+  featured?: boolean;
+}
+
+const {
+  project,
+  index,
+  initiallyOpen = false,
+  featured = false,
+} = Astro.props;
+const projectNumber = String(index + 1).padStart(2, "0");
+const isUniversityProject = project.slug === "university-engineering-projects";
+---
+
+<details class="project-disclosure" open={initiallyOpen}>
+  <summary>
+    <span class="project-index" aria-hidden="true">{projectNumber}</span>
+    <span class="project-summary-copy">
+      <h3>{project.title}</h3>
+      <span class="project-purpose">{project.summary}</span>
+      <span class="project-tags" aria-label="Methods">
+        {project.methodology.slice(0, 3).map((method) => (
+          <span>{method.heading}</span>
+        ))}
+      </span>
+    </span>
+    <span class="disclosure-icon" aria-hidden="true"></span>
+  </summary>
+
+  <div class="case-study">
+    {featured && (
+      <figure class="dashboard-figure">
+        <img
+          src="/images/energy-algorithms-dashboard.png"
+          width="2400"
+          height="2120"
+          loading="eager"
+          alt="Energy Algorithms dashboard showing market, dispatch, and validation views"
+        />
+        <figcaption>
+          Approved Energy Algorithms dashboard — an interface into inspectable market,
+          dispatch, and validation workflows.
+        </figcaption>
+      </figure>
+    )}
+
+    <div class="case-study-grid">
+      <section class="case-block case-problem">
+        <h4>Problem</h4>
+        <p>{project.problem}</p>
+      </section>
+
+      <section class="case-block case-methodology">
+        <h4>Methodology</h4>
+        <div class="method-list">
+          {project.methodology.map((method) => (
+            <div class={isUniversityProject ? "method-row" : "method-block"}>
+              <h5>{method.heading}</h5>
+              <p>{method.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="case-block">
+        <h4>Validation</h4>
+        <p>{project.validation}</p>
+      </section>
+
+      <section class="case-block case-result">
+        <h4>Result</h4>
+        <p>{project.result}</p>
+      </section>
+
+      <section class="case-block case-evidence">
+        <h4>Evidence</h4>
+        <div class="evidence-list">
+          {project.evidence.map((item) => (
+            <div class="evidence-item">
+              <strong>{item.label}</strong>
+              <p>{item.description}</p>
+              {item.url && (
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open the Energy Algorithms public repository"
+                >
+                  Open public repository <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  </div>
+</details>

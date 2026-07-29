@@ -1,0 +1,14 @@
+---
+import { footerSource, profile } from "../data/profile";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© {year} {profile.name}</p>
+    <a href={footerSource.url} target="_blank" rel="noopener noreferrer">
+      {footerSource.label} <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</footer>

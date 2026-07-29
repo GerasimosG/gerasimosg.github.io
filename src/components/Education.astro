@@ -1,0 +1,30 @@
+---
+import type { EducationEntry } from "../data/education";
+
+interface Props {
+  entries: readonly EducationEntry[];
+}
+
+const { entries } = Astro.props;
+---
+
+<section id="education" class="section ruled-section" aria-labelledby="education-title">
+  <div class="container section-layout">
+    <header class="section-heading">
+      <p class="eyebrow">Research foundation</p>
+      <h2 id="education-title">Research &amp; Education</h2>
+      <p>Physical-system machine learning grounded in thermofluids, simulation, optimisation, and rigorous engineering studies.</p>
+    </header>
+
+    <div class="education-list">
+      {entries.map((entry) => (
+        <article class="education-entry">
+          <p class="period">{entry.period}</p>
+          <h3>{entry.programme}</h3>
+          <p class="institution">{entry.institution}</p>
+          <p>{entry.detail}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

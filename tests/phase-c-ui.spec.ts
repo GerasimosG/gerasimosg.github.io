@@ -1,0 +1,144 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+const minimumTargetSize = 44;
+
+test.describe("Phase C responsive and accessible interface", () => {
+  test("renders profile, experience, education, working principles, contact, and exact footer source", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    await expect(page.getByRole("heading", { level: 2, name: "Experience" })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Research & Education" }),
+    ).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "How I work" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "About & contact" })).toBeVisible();
+    await expect(page.getByText("PhD Studies", { exact: false })).toBeVisible();
+    await expect(page.getByText("PhD degree", { exact: false })).toHaveCount(0);
+
+    const source = page.getByRole("contentinfo").getByRole("link", {
+      name: "Energy Algorithms source",
+    });
+    await expect(source).toHaveAttribute(
+      "href",
+      "https://github.com/GerasimosG/energy-algorithms-portfolio",
+    );
+    await expect(page.getByRole("contentinfo")).toContainText(
+      new RegExp(`© ${new Date().getFullYear()} Gerasimos Giachos`, "u"),
+    );
+  });
+
+  test("offers a named, keyboard-operable native mobile navigation", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+
+    const menu = page.locator("header details.mobile-navigation");
+    const toggle = menu.locator(":scope > summary");
+    await expect(toggle).toBeVisible();
+    await expect(toggle).toHaveAccessibleName("Navigation");
+    await expect(menu).not.toHaveAttribute("open", "");
+
+    await toggle.focus();
+    await expect(toggle).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(menu).toHaveAttribute("open", "");
+    await expect(menu.getByRole("link", { name: "Projects" })).toBeVisible();
+    await page.keyboard.press("Space");
+    await expect(menu).not.toHaveAttribute("open", "");
+  });
+
+  test("has no horizontal overflow at 320 pixels", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto("/");
+
+    const dimensions = await page.evaluate(() => ({
+      clientWidth: document.documentElement.clientWidth,
+      scrollWidth: document.documentElement.scrollWidth,
+    }));
+    expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.locator("#projects details").last()).toBeVisible();
+  });
+
+  test("remains readable and operable at simulated 200 percent zoom", async ({ page }) => {
+    await page.setViewportSize({ width: 720, height: 900 });
+    await page.goto("/");
+    await page.evaluate(() => {
+      document.documentElement.style.zoom = "2";
+    });
+
+    const dimensions = await page.evaluate(() => ({
+      clientWidth: document.documentElement.clientWidth,
+      scrollWidth: document.documentElement.scrollWidth,
+    }));
+    expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+
+    const disclosure = page.locator("#projects details.project-disclosure").nth(1);
+    await disclosure.locator(":scope > summary").click();
+    await expect(disclosure).toHaveAttribute("open", "");
+  });
+
+  test("gives visible mobile controls at least 44 by 44 CSS pixels", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+
+    const menu = page.locator("header details.mobile-navigation");
+    await menu.locator(":scope > summary").click();
+    const controls = page.locator('a:visible, summary:visible');
+    const count = await controls.count();
+    expect(count).toBeGreaterThan(0);
+
+    for (let index = 0; index < count; index += 1) {
+      const control = controls.nth(index);
+      const box = await control.boundingBox();
+      expect(box, `visible control ${index} has no bounding box`).not.toBeNull();
+      expect(box?.width, `visible control ${index} width`).toBeGreaterThanOrEqual(
+        minimumTargetSize,
+      );
+      expect(box?.height, `visible control ${index} height`).toBeGreaterThanOrEqual(
+        minimumTargetSize,
+      );
+    }
+  });
+
+  test("shows keyboard focus and removes non-essential motion when requested", async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: "reduce" });
+    const page = await context.newPage();
+    await page.goto("/");
+
+    const firstLink = page.getByRole("banner").getByRole("link").first();
+    await firstLink.focus();
+    const focusStyle = await firstLink.evaluate((element) => {
+      const style = getComputedStyle(element);
+      return { outlineStyle: style.outlineStyle, outlineWidth: style.outlineWidth };
+    });
+    expect(focusStyle.outlineStyle).not.toBe("none");
+    expect(Number.parseFloat(focusStyle.outlineWidth)).toBeGreaterThan(0);
+
+    const motion = await page.locator("#projects summary").first().evaluate((element) => {
+      const style = getComputedStyle(element);
+      return {
+        animationDuration: style.animationDuration,
+        transitionDuration: style.transitionDuration,
+      };
+    });
+    expect(motion.animationDuration).toMatch(/^(?:0s|0\.00?1ms)$/u);
+    expect(motion.transitionDuration).toMatch(/^(?:0s|0\.00?1ms)$/u);
+
+    await context.close();
+  });
+
+  test("has no serious or critical axe violations", async ({ page }) => {
+    await page.goto("/");
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    const seriousOrCritical = results.violations.filter(
+      (violation) => violation.impact === "serious" || violation.impact === "critical",
+    );
+    expect(seriousOrCritical).toEqual([]);
+  });
+});

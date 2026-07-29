@@ -1,0 +1,43 @@
+---
+import { profile } from "../data/profile";
+
+interface Props {
+  technicalProfile: typeof profile;
+}
+
+const { technicalProfile } = Astro.props;
+---
+
+<aside class="technical-profile" aria-labelledby="technical-profile-title">
+  <div class="panel-heading">
+    <p class="eyebrow">Technical profile</p>
+    <h2 id="technical-profile-title">Built across models and machines.</h2>
+  </div>
+
+  <dl class="profile-groups">
+    <div>
+      <dt>Domains</dt>
+      <dd>
+        <ul class="tag-list" role="list">
+          {technicalProfile.domains.map((domain) => <li>{domain}</li>)}
+        </ul>
+      </dd>
+    </div>
+    <div>
+      <dt>Methods</dt>
+      <dd>
+        <ul class="tag-list" role="list">
+          {technicalProfile.methods.map((method) => <li>{method}</li>)}
+        </ul>
+      </dd>
+    </div>
+    <div>
+      <dt>Core stack</dt>
+      <dd>
+        <ul class="tag-list" role="list">
+          {technicalProfile.coreStack.map((tool) => <li>{tool}</li>)}
+        </ul>
+      </dd>
+    </div>
+  </dl>
+</aside>

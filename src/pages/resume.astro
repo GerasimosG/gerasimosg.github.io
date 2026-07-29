@@ -1,87 +1,47 @@
 ---
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
 const title = "Résumé — Gerasimos Giachos";
 const description =
   "Public résumé for Gerasimos Giachos, Data Scientist and ML Engineer.";
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="description" content={description} />
-    <title>{title}</title>
-  </head>
-  <body>
-    <main>
-      <header>
-        <p><a href="/">← Back to portfolio</a></p>
-        <h1>Résumé</h1>
-        <p>Public, phone-free résumé for Gerasimos Giachos.</p>
+
+<BaseLayout title={title} description={description}>
+  <Header />
+  <main class="resume-main">
+    <section class="container resume-shell" aria-labelledby="resume-title">
+      <header class="resume-heading">
+        <div>
+          <p class="eyebrow">Public document</p>
+          <h1 id="resume-title">Résumé</h1>
+          <p>
+            A phone-free public résumé covering industrial machine learning,
+            physical-system modelling, and engineering research.
+          </p>
+        </div>
         <a
-          class="download"
+          class="button button-primary"
           href="/cv/gerasimos-giachos-cv.pdf"
           download="gerasimos-giachos-cv.pdf"
         >Download the résumé PDF</a>
       </header>
 
       <object
+        class="resume-object"
         data="/cv/gerasimos-giachos-cv.pdf"
         type="application/pdf"
         title="Gerasimos Giachos public résumé"
       >
         <p>
           The PDF preview is unavailable in this browser.
-          <a href="/cv/gerasimos-giachos-cv.pdf" download>Download the résumé PDF</a>.
+          <a href="/cv/gerasimos-giachos-cv.pdf" download="gerasimos-giachos-cv.pdf">
+            Download the résumé PDF
+          </a>.
         </p>
       </object>
-    </main>
-  </body>
-</html>
-
-<style>
-  :global(*) {
-    box-sizing: border-box;
-  }
-
-  :global(body) {
-    margin: 0;
-    background: #0d151c;
-    color: #edf4f3;
-    font-family: Arial, Helvetica, sans-serif;
-  }
-
-  main {
-    width: min(100% - 2rem, 75rem);
-    margin-inline: auto;
-    padding-block: 2rem;
-  }
-
-  header {
-    margin-bottom: 1.5rem;
-  }
-
-  h1 {
-    margin-bottom: 0.5rem;
-  }
-
-  a {
-    color: #6fc9c2;
-  }
-
-  .download {
-    display: inline-flex;
-    min-height: 2.75rem;
-    align-items: center;
-    margin-top: 0.5rem;
-    border: 1px solid #6fc9c2;
-    padding-inline: 1rem;
-  }
-
-  object {
-    width: 100%;
-    height: 75vh;
-    min-height: 36rem;
-    border: 1px solid #38525a;
-    background: #ffffff;
-  }
-</style>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,23 @@
+---
+import { profile } from "../data/profile";
+---
+
+<section class="section ruled-section" aria-labelledby="principles-title">
+  <div class="container">
+    <header class="section-heading section-heading-wide">
+      <p class="eyebrow">Working principles</p>
+      <h2 id="principles-title">How I work</h2>
+      <p>Confidence comes from how a system is evaluated, bounded, and made inspectable—not from model complexity alone.</p>
+    </header>
+
+    <ol class="principles-grid">
+      {profile.workingPrinciples.map((principle, index) => (
+        <li>
+          <span class="principle-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+          <h3>{principle.title}</h3>
+          <p>{principle.description}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

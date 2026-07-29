@@ -1,0 +1,43 @@
+---
+import { contact, profile } from "../data/profile";
+
+const github = contact.links.find((link) => link.label === "GitHub");
+if (!github) {
+  throw new Error("Approved GitHub profile link is missing");
+}
+
+const sectionPrefix = Astro.url.pathname === "/" ? "" : "/";
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label={`${profile.name} — home`}>
+      <span class="brand-mark" aria-hidden="true">GG</span>
+      <span class="brand-name">{profile.name}</span>
+    </a>
+
+    <nav class="desktop-navigation" aria-label="Primary navigation">
+      <a href={`${sectionPrefix}#projects`}>Projects</a>
+      <a href={`${sectionPrefix}#experience`}>Experience</a>
+      <a href={`${sectionPrefix}#education`}>Research &amp; Education</a>
+      <a href={`${sectionPrefix}#about`}>About</a>
+      <a href={github.url} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="button button-compact" href="/resume/">Résumé</a>
+    </nav>
+
+    <details class="mobile-navigation">
+      <summary aria-label="Navigation">
+        <span aria-hidden="true">Menu</span>
+        <span class="menu-glyph" aria-hidden="true"></span>
+      </summary>
+      <nav aria-label="Mobile navigation">
+        <a href={`${sectionPrefix}#projects`}>Projects</a>
+        <a href={`${sectionPrefix}#experience`}>Experience</a>
+        <a href={`${sectionPrefix}#education`}>Research &amp; Education</a>
+        <a href={`${sectionPrefix}#about`}>About</a>
+        <a href={github.url} target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="/resume/">Résumé</a>
+      </nav>
+    </details>
+  </div>
+</header>

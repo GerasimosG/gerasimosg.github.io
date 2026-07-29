@@ -1,0 +1,37 @@
+---
+import type { ExperienceEntry } from "../data/experience";
+
+interface Props {
+  entries: readonly ExperienceEntry[];
+}
+
+const { entries } = Astro.props;
+---
+
+<section id="experience" class="section ruled-section" aria-labelledby="experience-title">
+  <div class="container section-layout">
+    <header class="section-heading">
+      <p class="eyebrow">Where I have applied the work</p>
+      <h2 id="experience-title">Experience</h2>
+      <p>Engineering and research roles across industrial modelling, renewable-energy forecasting, and aero-engine systems.</p>
+    </header>
+
+    <div class="timeline">
+      {entries.map((entry) => (
+        <article class="timeline-entry">
+          <div class="timeline-meta">
+            <p class="period">{entry.period}</p>
+            <p>{entry.organisation}</p>
+          </div>
+          <div class="timeline-content">
+            <h3>{entry.role}</h3>
+            <p class="entry-summary">{entry.summary}</p>
+            <ul>
+              {entry.highlights.map((highlight) => <li>{highlight}</li>)}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

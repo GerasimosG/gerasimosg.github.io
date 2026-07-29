@@ -1,0 +1,33 @@
+---
+import { contact, profile } from "../data/profile";
+---
+
+<section id="about" class="section contact-section" aria-labelledby="contact-title">
+  <div class="container contact-grid">
+    <header class="section-heading">
+      <p class="eyebrow">About</p>
+      <h2 id="contact-title">About &amp; contact</h2>
+    </header>
+
+    <div class="contact-copy">
+      <p class="contact-lead">{profile.summary}</p>
+      <p>{contact.introduction}</p>
+      <div class="contact-links" aria-label="Contact links">
+        {contact.links.map((link) => {
+          const isResume = link.label === "Résumé";
+          const opensNewTab = link.url.startsWith("https://") && !isResume;
+          return (
+            <a
+              href={isResume ? "/resume/" : link.url}
+              target={opensNewTab ? "_blank" : undefined}
+              rel={opensNewTab ? "noopener noreferrer" : undefined}
+            >
+              {link.label}
+              {opensNewTab && <span aria-hidden="true">↗</span>}
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</section>
