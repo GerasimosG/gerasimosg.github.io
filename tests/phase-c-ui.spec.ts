@@ -30,6 +30,22 @@ test.describe("Phase C responsive and accessible interface", () => {
     );
   });
 
+  test("keeps the desktop Experience heading on one line", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 1200 });
+    await page.goto("/");
+
+    const dimensions = await page
+      .getByRole("heading", { level: 2, name: "Experience" })
+      .evaluate((element) => {
+        const style = getComputedStyle(element);
+        return {
+          height: element.getBoundingClientRect().height,
+          lineHeight: Number.parseFloat(style.lineHeight),
+        };
+      });
+    expect(dimensions.height).toBeLessThanOrEqual(dimensions.lineHeight * 1.2);
+  });
+
   test("offers a named, keyboard-operable native mobile navigation", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");

@@ -94,4 +94,12 @@ describe("SEO and local sharing assets", () => {
     });
     expect(lighthouseConfig.ci.upload.target).toBe("filesystem");
   });
+
+  test("allows only localhost.run preview subdomains for ephemeral review", async () => {
+    const { default: astroConfig } = (await import("../astro.config.mjs")) as {
+      default: { vite?: { preview?: { allowedHosts?: string[] } } };
+    };
+
+    expect(astroConfig.vite?.preview?.allowedHosts).toEqual([".lhr.life"]);
+  });
 });

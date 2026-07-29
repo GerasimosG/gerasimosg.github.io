@@ -507,6 +507,10 @@
     margin-top: var(--space-3);
   }
 
+  .experience-section .section-heading h2 {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+  }
+
   .section-heading > p:last-child {
     margin-top: var(--space-5);
     font-size: 1.05rem;
