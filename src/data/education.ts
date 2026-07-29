@@ -1,64 +1,65 @@
 import type { ProvenanceId } from "./claims";
 
-export type EducationEntry = {
-  institution: string;
-  programme: string;
+export interface EducationEntry {
   period: string;
+  programme: string;
+  institution: string;
   detail: string;
   focusAreas: readonly string[];
   selectedWork: string;
   provenanceIds: readonly ProvenanceId[];
-};
+}
 
-export const education = [
+export const education: readonly EducationEntry[] = [
   {
-    institution:
-      "Université libre de Bruxelles & Vrije Universiteit Brussel",
-    programme:
-      "PhD Studies in Engineering — Machine Learning for Turbulent Reacting Flows",
     period: "2021 – 2023",
+    programme: "PhD Studies in Engineering",
+    institution: "Université libre de Bruxelles (ULB) & Vrije Universiteit Brussel (VUB), Belgium",
     detail:
-      "Research on dimensionality reduction, regression, classification, and deep learning for complex physical systems.",
+      "Doctoral research on machine learning for turbulent reacting and plasma flows — dimensionality reduction, automated feature selection, regression, classification, deep learning, and physics-enhanced data-driven frameworks for 0D plasma flows. Extended into H₂/NG combustion screening with Cantera.",
     focusAreas: [
-      "Turbulent reacting flows",
-      "Dimensionality reduction",
-      "Supervised learning",
-      "Deep learning",
+      "Dimensionality reduction & automated feature selection",
+      "Regression, classification & deep learning",
+      "Physics-enhanced data-driven modelling",
+      "Combustion screening (H₂/NG blending, Cantera)",
+      "High-dimensional flow-dataset analysis",
     ],
     selectedWork:
-      "Investigated compact representations of strongly coupled physical-system data and developed a technique to select informative features automatically before regression and classification studies.",
+      ": developed an automated a priori feature-selection pipeline that identifies the most informative input variables for dimensionality reduction — avoiding the black-box compression of applying PCA or autoencoders to all available variables. Built physics-augmented data-driven frameworks for 0D plasma flows where conservation-law constraints act as regularisers. Extended the methods into practical H₂/NG combustion-screening workflows for feasibility and stability-limit assessment.",
     provenanceIds: ["PHD-CV-001", "PHD-USER-001"],
   },
   {
-    institution: "Cranfield University",
-    programme: "MSc in Thermal Power",
     period: "2019 – 2020",
+    programme: "MSc in Thermal Power, Distinction (1:1)",
+    institution: "Cranfield University, United Kingdom",
     detail:
-      "Thesis with the Rolls-Royce University Technology Centre on neural-network and Gaussian-Process surrogate modelling, Bayesian optimisation, and feature extraction.",
+      "Master's thesis at the Rolls-Royce University Technology Centre on surrogate modelling and Bayesian optimisation for turbomachinery. Supported by a tuition scholarship. Coursework in gas turbine performance, turbomachinery, combustion, and thermal-power systems.",
     focusAreas: [
-      "Thermal power systems",
-      "Aero-engine performance",
-      "Surrogate modelling",
-      "Bayesian optimisation",
+      "Surrogate modelling (Gaussian Processes, neural networks)",
+      "Bayesian optimisation for turbofan design",
+      "Design of experiments & feature extraction",
+      "Gas turbine & turbomachinery performance",
+      "Combustion & thermal-power systems",
     ],
     selectedWork:
-      "Built and compared neural-network and Gaussian-Process surrogate workflows for aero-engine design-space exploration, with feature extraction and Bayesian optimisation around the simulation model.",
-    provenanceIds: ["UNI-CV-001"],
+      ": built GP and neural-network surrogates and used Bayesian optimisation to identify turbofan design parameters yielding a 0.6 % flight-mission fuel-burn reduction. Accelerated the TurbomatchOpti aero-engine performance tool by approximately 60 %. Executed UltraFan mission simulations to within approximately 3 % error. Completed with Distinction (1:1) and a tuition scholarship.",
+    provenanceIds: ["UNI-CV-001", "EXP-CV-001"],
   },
   {
-    institution: "National Technical University of Athens",
-    programme: "Dipl.-Ing. Mechanical Engineering",
     period: "2014 – 2019",
+    programme: "Dipl.-Ing. Mechanical Engineering (2:1)",
+    institution: "National Technical University of Athens (NTUA), Greece",
     detail:
-      "Diploma thesis on aircraft-propulsion-system optimisation using Isight and EA.SY.",
+      "Five-year integrated diploma in mechanical engineering with a focus on thermal and gas engines, turbomachinery, numerical methods, statistics, and scientific programming. Diploma thesis graded 10/10 on the optimisation of aircraft propulsion systems using Isight and EA.SY.",
     focusAreas: [
-      "Thermofluids",
-      "Aircraft propulsion",
-      "Multidisciplinary optimisation",
-      "Engineering simulation",
+      "Thermal & gas engines, turbomachinery",
+      "Numerical methods & scientific programming",
+      "Multi-disciplinary design optimisation",
+      "Aircraft propulsion-system analysis",
+      "Statistics & experimental methods",
     ],
     selectedWork:
-      "Optimised an aircraft propulsion system through an Isight-driven multidisciplinary workflow coupled to the EA.SY performance model.",
-    provenanceIds: ["UNI-CV-001"],
+      ": diploma thesis (10/10) used Isight and EA.SY for multi-disciplinary optimisation of an aircraft propulsion system across mission constraints, achieving approximately 0.6 % fuel-burn reduction. Strong foundation in numerical methods, statistics, and scientific programming established across a rigorous five-year engineering curriculum.",
+    provenanceIds: ["UNI-CV-001", "EXP-CV-001"],
   },
-] as const satisfies readonly EducationEntry[];
+];

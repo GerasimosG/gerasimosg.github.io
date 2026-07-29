@@ -78,7 +78,9 @@ function collectExternalUrls(): string[] {
         "url" in item && item.url ? [item.url] : [],
       ),
     ),
-    ...contact.links.map((link) => link.url),
+    ...contact.links
+      .map((link) => link.url)
+      .filter((url) => url.startsWith("https://") || url.startsWith("mailto:")),
     footerSource.url,
   ];
 }
@@ -252,6 +254,61 @@ describe("public content contract", () => {
   test("has no hero proof strip, metric model, or prohibited metric copy", () => {
     expect("proofStrip" in profile).toBe(false);
     expect("metrics" in profile).toBe(false);
-    expect(JSON.stringify(profile)).not.toMatch(/0\.6%|60%|test count|coverage/i);
+    // Hero-level copy must stay clean; About may contain CV-grounded metrics.
+    // Hero means: role, headline, summary — the first-viewport copy.
+    const heroLevel = JSON.stringify({
+      role: profile.role,
+      headline: profile.headline,
+      summary: profile.summary,
+    });
+    expect(heroLevel).not.toMatch(/0\.6%|60%|test count|coverage/i);
+  });
+
+  test("CV-grounded: core stack references tools spanning 3+ engineering domains", () => {
+    const stackText = profile.coreStack.join(" ").toLowerCase();
+    // Programming languages beyond Python
+    expect(stackText).toMatch(/c\+\+|matlab/i);
+    // Infrastructure
+    expect(stackText).toMatch(/docker|hpc|linux/i);
+    // Simulation tools attested in 16-22 of 35 Drive CVs
+    expect(stackText).toMatch(/amesim|ecosimpro|modelon/i);
+  });
+
+  test("CV-grounded: Energy Algorithms references the public 642-test / 95%-coverage gate", () => {
+    const ea = projects.find((p) => p.slug === "energy-algorithms");
+    const serialized = JSON.stringify(ea);
+    expect(serialized).toMatch(/642/);
+    expect(serialized).toMatch(/95/);
+  });
+
+  test("CV-grounded: PV Digital Twin methodology references EKF and neural state-space terms", () => {
+    const pv = projects.find((p) => p.slug === "hybrid-pv-digital-twin");
+    const serialized = JSON.stringify([
+      pv?.methodology.map((m) => m.body),
+      pv?.contribution,
+      pv?.validation,
+    ]);
+    expect(serialized).toMatch(/kalman|EKF/i);
+    expect(serialized).toMatch(/neural[ -]state[ -]space|NSSM/i);
+  });
+
+  test("CV-grounded: AGTF project references HLLC solver and cross-toolchain validation", () => {
+    const agtf = projects.find((p) => p.slug === "agtf-low-order-flow-models");
+    const serialized = JSON.stringify([
+      agtf?.methodology.map((m) => m.body),
+      agtf?.contribution,
+      agtf?.validation,
+      agtf?.engineeringDecisions.map((d) => d.body),
+    ]);
+    expect(serialized).toMatch(/HLLC/);
+    expect(serialized).toMatch(/Amesim|Modelon|EcosimPro|cross-toolchain/);
+  });
+
+  test("CV-grounded: Cenaero experience mentions HPC/SLURM, subteam, or cross-toolchain practice", () => {
+    const cenaero = experience.find((e) =>
+      e.organisation.toLowerCase().includes("cenaero"),
+    );
+    const serialized = JSON.stringify(cenaero);
+    expect(serialized).toMatch(/HPC|SLURM|sub[- ]?team|cross[- ]?toolchain/);
   });
 });

@@ -12,6 +12,26 @@ export const approvedProvenanceIds = [
 
 export type ProvenanceId = (typeof approvedProvenanceIds)[number];
 
+export type PublicationLevel = "public" | "cv-sanitised";
+
+export interface EvidenceLink {
+  label: string;
+  description: string;
+  url?: string;
+  provenanceIds: readonly ProvenanceId[];
+}
+
+export interface ContactLink {
+  label: string;
+  url: string;
+  provenanceIds: readonly ProvenanceId[];
+}
+
+export interface PersonalNote {
+  text: string;
+  provenanceIds: readonly ProvenanceId[];
+}
+
 export type Claim = {
   id: string;
   statement: string;

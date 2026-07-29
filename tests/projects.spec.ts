@@ -69,11 +69,13 @@ test.describe("selected systems", () => {
       "#projects details.project-disclosure:nth-of-type(4)",
     );
     await universityProject.locator(":scope > summary").click();
-    await expect(universityProject.locator(".method-row")).toHaveCount(3);
+    await expect(universityProject.locator(".method-row")).toHaveCount(5);
     await expect(universityProject.locator(".method-row h5")).toHaveText([
-      "Aero-engine surrogate optimisation",
-      "Mission-analysis tooling",
-      "Aircraft propulsion optimisation",
+      "Design of experiments & feature extraction",
+      "Gaussian Process & neural-network surrogates",
+      "Bayesian optimisation for turbofan design",
+      "TurbomatchOpti workflow acceleration",
+      "UltraFan mission analysis & propulsion-system optimisation",
     ]);
 
     const energyProject = page.locator("#projects details.project-disclosure").first();

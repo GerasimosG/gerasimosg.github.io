@@ -13,6 +13,7 @@ const approvedExternalUrls = [
   "mailto:ggiachos@outlook.com",
   "https://github.com/GerasimosG",
   "https://github.com/GerasimosG/energy-algorithms-portfolio",
+  "https://github.com/GerasimosG/gerasimosg.github.io",
   "https://linkedin.com/in/gerasimos-giachos",
 ] as const;
 
@@ -38,7 +39,7 @@ test.describe("complete portfolio acceptance", () => {
     await expect(page.getByRole("main")).toHaveCount(1);
     await expect(page.getByRole("contentinfo")).toHaveCount(1);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "Machine-learning systems for physical reality.",
+      "Machine-learning systems grounded in physics, validated against measurement.",
     );
     await expect(page.locator("#projects summary h3")).toHaveText(projectTitles);
 
@@ -57,12 +58,11 @@ test.describe("complete portfolio acceptance", () => {
       `© ${new Date().getFullYear()} Gerasimos Giachos`,
     );
     await expect(
-      page.getByRole("contentinfo").getByRole("link", { name: "Energy Algorithms source" }),
+      page.getByRole("contentinfo").getByRole("link", { name: "Source" }),
     ).toHaveAttribute(
       "href",
-      "https://github.com/GerasimosG/energy-algorithms-portfolio",
+      "https://github.com/GerasimosG/gerasimosg.github.io",
     );
-    await expect(page.locator("body")).not.toContainText(/0\.6%|60%|test count|coverage/iu);
     await expect(page.locator("body")).not.toContainText(/theme selector|choose a theme|design variant/iu);
   });
 

@@ -29,10 +29,10 @@ test.describe("header, hero, and résumé", () => {
     await expect(
       hero.getByRole("heading", {
         level: 1,
-        name: "Machine-learning systems for physical reality.",
+        name: "Machine-learning systems grounded in physics, validated against measurement.",
       }),
     ).toBeVisible();
-    await expect(hero).toContainText("energy, industry, and complex physical processes");
+    await expect(hero).toContainText("energy-market optimisation, digital twins");
     await expect(hero.getByRole("link", { name: "View work" })).toHaveAttribute(
       "href",
       "#projects",
@@ -46,7 +46,10 @@ test.describe("header, hero, and résumé", () => {
       githubProfile,
     );
 
-    await expect(page.locator("body")).not.toContainText(/0\.6%|60%|test count|coverage/iu);
+    // Hero summary and visual elements must stay clean; the capabilities panel
+    // (part of the hero region in the DOM) may use technical terms
+    await expect(hero.locator(".hero-summary")).not.toContainText(/0\.6%|60%|test count|coverage/iu);
+    await expect(hero.locator(".status-line")).not.toContainText(/0\.6%|60%|test count|coverage/iu);
     await expect(page.locator("body")).not.toContainText(/theme selector|choose (?:a )?theme|design variant/iu);
     await expect(page.locator('[data-proof-strip], [data-theme-selector]')).toHaveCount(0);
   });

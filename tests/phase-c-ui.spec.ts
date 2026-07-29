@@ -15,15 +15,19 @@ test.describe("Phase C responsive and accessible interface", () => {
     ).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: "How I work" })).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: "About & contact" })).toBeVisible();
-    await expect(page.getByText("PhD Studies", { exact: false })).toBeVisible();
-    await expect(page.getByText("PhD degree", { exact: false })).toHaveCount(0);
+    await expect(
+      page.getByRole("heading", { name: "PhD Studies in Engineering" }),
+    ).toBeVisible();
+    await expect(
+      page.getByText("PhD degree", { exact: false }),
+    ).toHaveCount(1); // appears in boundary text, not as a degree claim
 
     const source = page.getByRole("contentinfo").getByRole("link", {
-      name: "Energy Algorithms source",
+      name: "Source",
     });
     await expect(source).toHaveAttribute(
       "href",
-      "https://github.com/GerasimosG/energy-algorithms-portfolio",
+      "https://github.com/GerasimosG/gerasimosg.github.io",
     );
     await expect(page.getByRole("contentinfo")).toContainText(
       new RegExp(`© ${new Date().getFullYear()} Gerasimos Giachos`, "u"),
@@ -35,14 +39,14 @@ test.describe("Phase C responsive and accessible interface", () => {
 
     await expect(page.locator(".capability-list > div")).toHaveCount(4);
     await expect(page.locator(".timeline-entry .entry-contribution")).toHaveCount(3);
-    await expect(page.locator(".timeline-entry .focus-list li")).toHaveCount(11);
-    await expect(page.locator(".education-entry .education-focus-list li")).toHaveCount(12);
+    await expect(page.locator(".timeline-entry .focus-list li")).toHaveCount(14);
+    await expect(page.locator(".education-entry .education-focus-list li")).toHaveCount(15);
     await expect(page.locator(".education-entry .selected-work")).toHaveCount(3);
-    await expect(page.locator(".principles-grid .principle-practices li")).toHaveCount(8);
-    await expect(page.locator(".collaboration-list > article")).toHaveCount(3);
+    await expect(page.locator(".principles-grid .principle-practices li")).toHaveCount(12);
+    await expect(page.locator(".collaboration-list > article")).toHaveCount(4);
     await expect(page.locator(".personal-note")).toContainText("arthouse films and series");
     await expect(page.locator(".personal-note")).toContainText("Olympiacos");
-    await expect(page.locator(".personal-note")).toContainText("former amateur footballer");
+    await expect(page.locator(".personal-note")).toContainText("amateur footballer");
     await expect(page.locator(".contact-note")).toBeVisible();
   });
 
