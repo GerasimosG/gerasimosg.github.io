@@ -204,7 +204,7 @@ export const profile: Profile = {
         "Doctoral research on data-driven models for turbulent reacting and plasma flows.",
     },
     {
-      period: "2023 – Present",
+      period: "November 2023 – July 2026",
       title: "Industrial digital twins",
       description:
         "Scientific software and low-order models for turbomachinery and test facilities.",

@@ -7,7 +7,7 @@ A static Astro portfolio for public, sanitised professional content. The site us
 - Strict TypeScript data modules supply the profile, projects, experience, education, working principles, contact details, and reviewed public-claim identifiers.
 - The page moves from career path to professional experience before the project case studies, making the progression from mechanical engineering to applied machine learning explicit.
 - Each project is a native `<details>` case study with: Problem, My contribution, System flow, Methodology, Engineering decisions, Validation, Result, Boundary, and Evidence.
-- The public two-page résumé is derived from the newest general Drive CV structure while retaining only phone-free, approved claims and contact channels.
+- The public one-page résumé follows the preferred local Research Engineer CV while retaining only phone-free, approved claims and contact channels.
 - Project disclosures start closed to keep the initial render light; every case study remains available by pointer and keyboard without JavaScript.
 - Non-project sections pair short summaries with contribution detail, focus areas, selected work, concrete working practices, and contact context.
 - Public content audits reject private source locators, unapproved links, unsupported proof claims, and résumé privacy leaks in both source and generated output.

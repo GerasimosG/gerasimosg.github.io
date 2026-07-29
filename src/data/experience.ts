@@ -15,7 +15,7 @@ export const experience: readonly ExperienceEntry[] = [
   {
     organisation: "Cenaero",
     role: "Research Engineer — Digital Twins & ML Tooling",
-    period: "September 2023 – Present",
+    period: "November 2023 – July 2026",
     summary:
       "Machine-learning-driven Digital Twins and physics-based modelling for turbomachinery and test facilities — spanning compressible-flow solvers, multi-toolchain integration, DOE/sensitivity, parameter estimation, and HPC validation campaigns.",
     contribution:

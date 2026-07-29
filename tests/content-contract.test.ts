@@ -319,6 +319,7 @@ describe("public content contract", () => {
     const cenaero = experience.find((e) =>
       e.organisation.toLowerCase().includes("cenaero"),
     );
+    expect(cenaero?.period).toBe("November 2023 – July 2026");
     const serialized = JSON.stringify(cenaero);
     expect(serialized).toMatch(/HPC|SLURM|sub[- ]?team|cross[- ]?toolchain/);
   });

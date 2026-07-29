@@ -61,8 +61,8 @@ test.describe("header, hero, and résumé", () => {
     const lime = page.getByRole("radio", { name: "Lime" });
     const cobalt = page.getByRole("radio", { name: "Cobalt" });
     const ember = page.getByRole("radio", { name: "Ember" });
-    await expect(lime).toBeChecked();
-    await expect(cobalt).not.toBeChecked();
+    await expect(lime).not.toBeChecked();
+    await expect(cobalt).toBeChecked();
     await expect(ember).not.toBeChecked();
     for (const label of await page.locator(".theme-picker label").all()) {
       const box = await label.boundingBox();
@@ -70,9 +70,9 @@ test.describe("header, hero, and résumé", () => {
       expect(box?.height).toBeGreaterThanOrEqual(44);
     }
 
-    await cobalt.check();
-    await expect(cobalt).toBeChecked();
-    await expect(page.locator("body")).toHaveCSS("--accent", "#82b4ff");
+    await lime.check();
+    await expect(lime).toBeChecked();
+    await expect(page.locator("body")).toHaveCSS("--accent", "#a9ef74");
   });
 
   test("renders the actual résumé route with an embedded PDF and download fallback", async ({
