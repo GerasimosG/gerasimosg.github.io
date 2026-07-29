@@ -1,5 +1,6 @@
 ---
 import { contact, profile } from "../data/profile";
+import ThemePicker from "./ThemePicker.astro";
 
 const github = contact.links.find((link) => link.label === "GitHub");
 if (!github) {
@@ -16,9 +17,11 @@ const sectionPrefix = Astro.url.pathname === "/" ? "" : "/";
       <span class="brand-name">{profile.name}</span>
     </a>
 
+    <ThemePicker />
+
     <nav class="desktop-navigation" aria-label="Primary navigation">
-      <a href={`${sectionPrefix}#projects`}>Projects</a>
       <a href={`${sectionPrefix}#experience`}>Experience</a>
+      <a href={`${sectionPrefix}#projects`}>Projects</a>
       <a href={`${sectionPrefix}#education`}>Research &amp; Education</a>
       <a href={`${sectionPrefix}#about`}>About</a>
       <a href={github.url} target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -31,8 +34,8 @@ const sectionPrefix = Astro.url.pathname === "/" ? "" : "/";
         <span class="menu-glyph" aria-hidden="true"></span>
       </summary>
       <nav aria-label="Mobile navigation">
-        <a href={`${sectionPrefix}#projects`}>Projects</a>
         <a href={`${sectionPrefix}#experience`}>Experience</a>
+        <a href={`${sectionPrefix}#projects`}>Projects</a>
         <a href={`${sectionPrefix}#education`}>Research &amp; Education</a>
         <a href={`${sectionPrefix}#about`}>About</a>
         <a href={github.url} target="_blank" rel="noopener noreferrer">GitHub</a>

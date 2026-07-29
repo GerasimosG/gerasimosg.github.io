@@ -1,4 +1,5 @@
 ---
+import CareerPath from "../components/CareerPath.astro";
 import Contact from "../components/Contact.astro";
 import Education from "../components/Education.astro";
 import Experience from "../components/Experience.astro";
@@ -21,6 +22,8 @@ const description =
   <Header />
   <main>
     <Hero />
+    <CareerPath />
+    <Experience entries={experience} />
 
     <section id="projects" class="section projects-section" aria-labelledby="projects-title">
       <div class="container">
@@ -47,7 +50,6 @@ const description =
       </div>
     </section>
 
-    <Experience entries={experience} />
     <Education entries={education} />
     <WorkingPrinciples />
     <Contact />

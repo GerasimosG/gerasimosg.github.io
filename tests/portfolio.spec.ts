@@ -42,6 +42,12 @@ test.describe("complete portfolio acceptance", () => {
       "Machine-learning systems grounded in physics, validated against measurement.",
     );
     await expect(page.locator("#projects summary h3")).toHaveText(projectTitles);
+    const sectionIds = await page.locator("main > section").evaluateAll((sections) =>
+      sections.map((section) => section.id),
+    );
+    expect(sectionIds.indexOf("experience")).toBeLessThan(
+      sectionIds.indexOf("projects"),
+    );
 
     const externalUrls = await page.locator("a").evaluateAll((links) =>
       links
@@ -63,7 +69,6 @@ test.describe("complete portfolio acceptance", () => {
       "href",
       "https://github.com/GerasimosG/gerasimosg.github.io",
     );
-    await expect(page.locator("body")).not.toContainText(/theme selector|choose a theme|design variant/iu);
   });
 
   test("keeps all native disclosures pointer and keyboard operable", async ({ page }) => {

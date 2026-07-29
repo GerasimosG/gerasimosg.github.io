@@ -73,6 +73,12 @@ export interface WorkingPrinciple {
   practices: readonly string[];
 }
 
+export interface CareerStep {
+  period: string;
+  title: string;
+  description: string;
+}
+
 export interface Profile {
   name: string;
   role: string;
@@ -83,6 +89,7 @@ export interface Profile {
   coreStack: readonly string[];
   capabilities: readonly { title: string; description: string }[];
   adaptability: readonly { title: string; description: string }[];
+  careerPath: readonly CareerStep[];
   about: readonly string[];
   personalNote: PersonalNote;
   workingPrinciples: readonly WorkingPrinciple[];
@@ -174,6 +181,39 @@ export const profile: Profile = {
       title: "Across project stages",
       description:
         "I can start with untidy telemetry or a legacy solver and carry the work through experiments, validation, tests, and a hand-off another engineer can use.",
+    },
+  ],
+
+  careerPath: [
+    {
+      period: "2014 – 2019",
+      title: "Mechanical engineering",
+      description:
+        "Thermal systems, numerical methods, and aircraft-propulsion optimisation at NTUA.",
+    },
+    {
+      period: "2019 – 2020",
+      title: "Thermal power",
+      description:
+        "Aero-engine performance, surrogate modelling, and Bayesian optimisation at Cranfield.",
+    },
+    {
+      period: "2021 – 2023",
+      title: "Physics-enhanced ML",
+      description:
+        "Doctoral research on data-driven models for turbulent reacting and plasma flows.",
+    },
+    {
+      period: "2023 – Present",
+      title: "Industrial digital twins",
+      description:
+        "Scientific software and low-order models for turbomachinery and test facilities.",
+    },
+    {
+      period: "2025 – Present",
+      title: "Renewable-energy ML",
+      description:
+        "Part-time research on hybrid PV twins, forecasting, and causal state estimation.",
     },
   ],
 

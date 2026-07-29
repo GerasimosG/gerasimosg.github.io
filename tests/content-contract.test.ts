@@ -145,6 +145,12 @@ describe("public content contract", () => {
       expectNonEmpty(item.title, "adaptability title");
       expectNonEmpty(item.description, `${item.title}: adaptability description`);
     }
+    expect(profile.careerPath, "career path").toHaveLength(5);
+    for (const step of profile.careerPath) {
+      expectNonEmpty(step.period, `${step.title}: career period`);
+      expectNonEmpty(step.title, "career title");
+      expectNonEmpty(step.description, `${step.title}: career description`);
+    }
     expect(profile.about.length, "About paragraphs").toBeGreaterThanOrEqual(2);
     for (const paragraph of profile.about) {
       expectNonEmpty(paragraph, "About paragraph");

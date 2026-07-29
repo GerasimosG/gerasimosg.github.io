@@ -1,0 +1,22 @@
+---
+import { profile } from "../data/profile";
+---
+
+<section class="career-path-section ruled-section" aria-labelledby="career-path-title">
+  <div class="container">
+    <header class="career-path-heading">
+      <p class="eyebrow">Career path</p>
+      <h2 id="career-path-title">From mechanical systems to machine learning.</h2>
+    </header>
+
+    <ol class="career-path">
+      {profile.careerPath.map((step) => (
+        <li>
+          <span class="period">{step.period}</span>
+          <h3>{step.title}</h3>
+          <p>{step.description}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

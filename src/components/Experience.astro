@@ -18,14 +18,20 @@ const { entries } = Astro.props;
 
     <div class="timeline">
       {entries.map((entry) => (
-        <article class="timeline-entry">
-          <div class="timeline-meta">
-            <p class="period">{entry.period}</p>
-            <p>{entry.organisation}</p>
-          </div>
-          <div class="timeline-content">
+        <details class="timeline-entry">
+          <summary class="timeline-summary">
+            <span class="timeline-meta">
+              <span class="period">{entry.period}</span>
+              <span>{entry.organisation}</span>
+            </span>
+            <span class="timeline-content">
+              <h3>{entry.role}</h3>
+              <span class="entry-summary">{entry.summary}</span>
+            </span>
+            <span class="timeline-toggle" aria-hidden="true">Details</span>
+          </summary>
+          <div class="timeline-detail">
             <h3>{entry.role}</h3>
-            <p class="entry-summary">{entry.summary}</p>
             <p class="entry-contribution"><strong>Contribution</strong>{entry.contribution}</p>
             <ul class="focus-list" role="list" aria-label={`${entry.role} focus areas`}>
               {entry.focusAreas.map((focus) => <li>{focus}</li>)}
@@ -35,7 +41,7 @@ const { entries } = Astro.props;
               {entry.highlights.map((highlight) => <li>{highlight}</li>)}
             </ul>
           </div>
-        </article>
+        </details>
       ))}
     </div>
   </div>

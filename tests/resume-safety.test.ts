@@ -18,7 +18,7 @@ const approvedContactLines = [
 
 const requiredPdfText = [
   "Gerasimos Giachos",
-  "Data Scientist & ML Engineer",
+  "Research Engineer | Modelling, Simulation, Scientific Computing & AI",
   "Cenaero",
   "National Technical University of Athens",
   "Cranfield University",

@@ -50,8 +50,29 @@ test.describe("header, hero, and résumé", () => {
     // (part of the hero region in the DOM) may use technical terms
     await expect(hero.locator(".hero-summary")).not.toContainText(/0\.6%|60%|test count|coverage/iu);
     await expect(hero.locator(".status-line")).not.toContainText(/0\.6%|60%|test count|coverage/iu);
-    await expect(page.locator("body")).not.toContainText(/theme selector|choose (?:a )?theme|design variant/iu);
-    await expect(page.locator('[data-proof-strip], [data-theme-selector]')).toHaveCount(0);
+    await expect(page.locator("[data-proof-strip]")).toHaveCount(0);
+  });
+
+  test("offers three native colour themes without client-side JavaScript", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    const lime = page.getByRole("radio", { name: "Lime" });
+    const cobalt = page.getByRole("radio", { name: "Cobalt" });
+    const ember = page.getByRole("radio", { name: "Ember" });
+    await expect(lime).toBeChecked();
+    await expect(cobalt).not.toBeChecked();
+    await expect(ember).not.toBeChecked();
+    for (const label of await page.locator(".theme-picker label").all()) {
+      const box = await label.boundingBox();
+      expect(box?.width).toBeGreaterThanOrEqual(44);
+      expect(box?.height).toBeGreaterThanOrEqual(44);
+    }
+
+    await cobalt.check();
+    await expect(cobalt).toBeChecked();
+    await expect(page.locator("body")).toHaveCSS("--accent", "#82b4ff");
   });
 
   test("renders the actual résumé route with an embedded PDF and download fallback", async ({
