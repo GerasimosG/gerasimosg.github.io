@@ -1,5 +1,5 @@
 ---
-import "../styles/global.css";
+import globalStyles from "../styles/global.css?raw";
 
 interface Props {
   title: string;
@@ -7,6 +7,21 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+const siteUrl = Astro.site ?? new URL("https://gerasimosg.github.io/");
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
+const socialCardUrl = "https://gerasimosg.github.io/social-card.png";
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Gerasimos Giachos",
+  url: "https://gerasimosg.github.io/",
+  image: socialCardUrl,
+  jobTitle: "Data Scientist & ML Engineer",
+  sameAs: [
+    "https://github.com/GerasimosG",
+    "https://linkedin.com/in/gerasimos-giachos",
+  ],
+};
 ---
 
 <!doctype html>
@@ -15,7 +30,23 @@ const { title, description } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={socialCardUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Gerasimos Giachos — Data Scientist and ML Engineer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialCardUrl} />
+    <meta name="twitter:image:alt" content="Gerasimos Giachos — Data Scientist and ML Engineer" />
+    <style is:inline set:html={globalStyles}></style>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(personJsonLd)}></script>
     <title>{title}</title>
   </head>
   <body>

@@ -1,0 +1,5 @@
+# Public payload terms that must never appear in deployable content.
+CLAIMS_LEDGER
+Energy_Algorithms
+private repository
+source locator

@@ -11,7 +11,7 @@
     "audit:content:dist": "node scripts/audit-content.mjs dist",
     "build": "astro build",
     "preview": "astro preview",
-    "lighthouse": "lhci autorun --config=lighthouserc.mjs && node scripts/assert-lighthouse-median.mjs",
+    "lighthouse": "lhci autorun --config=lighthouserc.json && node scripts/assert-lighthouse-median.mjs",
     "verify": "npm run check && npm run test && npm run audit:content:source && npm run build && npm run audit:content:dist && npm run test:e2e"
   },
   "dependencies": {

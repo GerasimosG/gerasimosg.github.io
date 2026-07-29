@@ -1,5 +1,35 @@
-[
-  "/cv/gerasimos-giachos-cv.pdf",
-  "/images/energy-algorithms-dashboard.png",
-  "/social-card.png"
-]
+{
+  "version": 1,
+  "assets": [
+    {
+      "path": "/cv/gerasimos-giachos-cv.pdf",
+      "kind": "pdf",
+      "sha256": "5cd95324d3bfaa00f63b8c9ce6459fc7831cd5453561503f64022b23f4032d01"
+    },
+    {
+      "path": "/favicon.svg",
+      "kind": "text",
+      "sha256": "cb1627b2c4b62b584a7934c7f32a58e24077e5a71149f7cee06c5f6769ec242b"
+    },
+    {
+      "path": "/images/energy-algorithms-dashboard.png",
+      "kind": "image",
+      "sha256": "7acf10ee2e564e29e570a195d058c579000ec7d05adee905af8933a2cbe688bc"
+    },
+    {
+      "path": "/robots.txt",
+      "kind": "text",
+      "sha256": "267470b17bc592f5178f0ffa5de4b8f690c8bb1d7fbfebb20adb97fde681e8b8"
+    },
+    {
+      "path": "/sitemap.xml",
+      "kind": "text",
+      "sha256": "4eca7d9f621e11204dbb97e21ba51d1685945944b1587b38ea1cf2a0d8f76f3d"
+    },
+    {
+      "path": "/social-card.png",
+      "kind": "image",
+      "sha256": "b2f6e075c849787450a8882e1a973b7b6c01e9654a6c991304cabf39f7282274"
+    }
+  ]
+}
