@@ -1,0 +1,181 @@
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { describe, expect, test } from "vitest";
+
+import { claims } from "../src/data/claims";
+import { education } from "../src/data/education";
+import { experience } from "../src/data/experience";
+import {
+  contact,
+  evidenceWording,
+  footerSource,
+  profile,
+} from "../src/data/profile";
+import { projects } from "../src/data/projects";
+
+const requiredProjectOrder = [
+  "Energy Algorithms",
+  "AGTF Low-Order Flow Models: CFD1D + CFD0D",
+  "Hybrid PV Digital Twin",
+  "University Engineering Projects",
+  "PhD Research: ML for Turbulent Reacting Flows",
+] as const;
+
+const approvedProvenanceIds = [
+  "EA-PUBLIC-001",
+  "AGTF-REPORT-001",
+  "PV-REPORT-001",
+  "UNI-CV-001",
+  "PHD-CV-001",
+  "PHD-USER-001",
+  "PROFILE-PUBLIC-001",
+  "EXP-CV-001",
+] as const;
+
+const repositoryRoot = fileURLToPath(new URL("../", import.meta.url));
+const allowedUrls = JSON.parse(
+  readFileSync(`${repositoryRoot}/config/allowed-urls.json`, "utf8"),
+) as string[];
+
+const allPublicData = {
+  claims,
+  projects,
+  profile,
+  experience,
+  education,
+  contact,
+  evidenceWording,
+  footerSource,
+};
+
+function expectNonEmpty(value: string, label: string): void {
+  expect(value.trim(), label).not.toBe("");
+}
+
+function collectProvenanceIds(): string[] {
+  return [
+    ...projects.flatMap((project) => [
+      ...project.provenanceIds,
+      ...project.methodology.flatMap((block) => block.provenanceIds),
+      ...project.evidence.flatMap((item) => item.provenanceIds),
+    ]),
+    ...profile.provenanceIds,
+    ...experience.flatMap((entry) => entry.provenanceIds),
+    ...education.flatMap((entry) => entry.provenanceIds),
+    ...contact.provenanceIds,
+    ...contact.links.flatMap((link) => link.provenanceIds),
+    ...evidenceWording.flatMap((item) => item.provenanceIds),
+    ...footerSource.provenanceIds,
+  ];
+}
+
+function collectExternalUrls(): string[] {
+  return [
+    ...projects.flatMap((project) =>
+      project.evidence.flatMap((item) =>
+        "url" in item && item.url ? [item.url] : [],
+      ),
+    ),
+    ...contact.links.map((link) => link.url),
+    footerSource.url,
+  ];
+}
+
+describe("public content contract", () => {
+  test("keeps the five audited projects in the approved order", () => {
+    expect(projects.map((project) => project.title)).toEqual(
+      requiredProjectOrder,
+    );
+  });
+
+  test("gives every project complete Problem, Methodology, Validation, Result, and Evidence content", () => {
+    for (const project of projects) {
+      expectNonEmpty(project.problem, `${project.title}: Problem`);
+      expect(project.methodology.length, `${project.title}: Methodology`).toBeGreaterThan(
+        0,
+      );
+      for (const block of project.methodology) {
+        expectNonEmpty(block.heading, `${project.title}: Methodology heading`);
+        expectNonEmpty(block.body, `${project.title}: Methodology body`);
+      }
+      expectNonEmpty(project.validation, `${project.title}: Validation`);
+      expectNonEmpty(project.result, `${project.title}: Result`);
+      expect(project.evidence.length, `${project.title}: Evidence`).toBeGreaterThan(0);
+      for (const evidence of project.evidence) {
+        expectNonEmpty(evidence.label, `${project.title}: Evidence label`);
+        expectNonEmpty(evidence.description, `${project.title}: Evidence description`);
+      }
+      expect(project.provenanceIds.length, `${project.title}: provenance`).toBeGreaterThan(
+        0,
+      );
+    }
+  });
+
+  test("keeps the public claim manifest opaque, reviewed, and field-limited", () => {
+    expect(claims.map((claim) => claim.provenanceId).sort()).toEqual(
+      [...approvedProvenanceIds].sort(),
+    );
+
+    for (const claim of claims) {
+      expect(Object.keys(claim).sort()).toEqual(
+        ["id", "provenanceId", "reviewedOn", "statement"].sort(),
+      );
+      expectNonEmpty(claim.id, "claim id");
+      expectNonEmpty(claim.statement, `${claim.id}: statement`);
+      expect(claim.reviewedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
+  });
+
+  test("resolves provenance for every factual public content family", () => {
+    const manifestIds = new Set<string>(
+      claims.map((claim) => claim.provenanceId),
+    );
+    const referencedIds = collectProvenanceIds();
+
+    expect(referencedIds.length).toBeGreaterThan(0);
+    for (const provenanceId of referencedIds) {
+      expect(
+        manifestIds.has(provenanceId),
+        `unresolved provenance ID: ${provenanceId}`,
+      ).toBe(true);
+    }
+  });
+
+  test("uses only exact allowlisted external URLs", () => {
+    expect(new Set(allowedUrls).size).toBe(allowedUrls.length);
+    for (const url of collectExternalUrls()) {
+      expect(allowedUrls, `URL is not allowlisted: ${url}`).toContain(url);
+    }
+  });
+
+  test("keeps sanitised projects free of external evidence assets", () => {
+    for (const project of projects.filter(
+      (candidate) => candidate.publicationLevel === "cv-sanitised",
+    )) {
+      expect(project.evidence.every((item) => !("url" in item))).toBe(true);
+    }
+  });
+
+  test("contains no private locators, repository names, or internal identifiers", () => {
+    const serialized = JSON.stringify(allPublicData);
+    const forbiddenPatterns = [
+      /\/home\//i,
+      /\/mnt\//i,
+      /file:\/\//i,
+      /Energy_Algorithms/i,
+      /private repository/i,
+      /\b(?:run|asset)(?:_id)?_[a-z0-9]{6,}\b/i,
+      /\b(?:run|asset)-[a-f0-9]{8,}\b/i,
+    ];
+
+    for (const pattern of forbiddenPatterns) {
+      expect(serialized).not.toMatch(pattern);
+    }
+  });
+
+  test("has no hero proof strip, metric model, or prohibited metric copy", () => {
+    expect("proofStrip" in profile).toBe(false);
+    expect("metrics" in profile).toBe(false);
+    expect(JSON.stringify(profile)).not.toMatch(/0\.6%|60%|test count|coverage/i);
+  });
+});
