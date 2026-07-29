@@ -85,6 +85,27 @@ test.describe("Phase C responsive and accessible interface", () => {
     expect(dimensions.height).toBeLessThanOrEqual(dimensions.lineHeight * 1.2);
   });
 
+  test("gives experience entries a readable full-width vertical layout", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 1200 });
+    await page.goto("/");
+
+    const entries = page.locator(".timeline-entry");
+    const first = await entries.nth(0).boundingBox();
+    const second = await entries.nth(1).boundingBox();
+    expect(first?.width).toBeGreaterThan(800);
+    expect(second?.x).toBe(first?.x);
+    expect(second?.y).toBeGreaterThan((first?.y ?? 0) + (first?.height ?? 0));
+
+    const summary = entries.first().locator(".entry-summary");
+    const lineHeight = await summary.evaluate((element) =>
+      Number.parseFloat(getComputedStyle(element).lineHeight),
+    );
+    const fontSize = await summary.evaluate((element) =>
+      Number.parseFloat(getComputedStyle(element).fontSize),
+    );
+    expect(lineHeight).toBeGreaterThanOrEqual(fontSize * 1.6);
+  });
+
   test("uses the compact navigation before tablet labels can wrap", async ({ page }) => {
     await page.setViewportSize({ width: 768, height: 1024 });
     await page.goto("/");

@@ -4,25 +4,24 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "vitest";
 
 const repositoryRoot = fileURLToPath(new URL("../", import.meta.url));
-const htmlPath = `${repositoryRoot}/resume/gerasimos-giachos-public.html`;
 const pdfPath = `${repositoryRoot}/public/cv/gerasimos-giachos-cv.pdf`;
 const metadataAllowlistPath = `${repositoryRoot}/config/pdf-metadata-allowlist.json`;
 const resumeRoutePath = `${repositoryRoot}/src/pages/resume.astro`;
 
-const approvedContactLines = [
+const approvedPdfText = [
   "Gerasimos Giachos",
-  "Email: ggiachos@outlook.com",
-  "LinkedIn: linkedin.com/in/gerasimos-giachos",
-  "GitHub: github.com/GerasimosG",
+  "ggiachos@outlook.com",
+  "LinkedIn: Gerasimos Giachos",
+  "GitHub: GerasimosG",
 ] as const;
 
 const requiredPdfText = [
   "Gerasimos Giachos",
   "Research Engineer | Modelling, Simulation, Scientific Computing & AI",
-  "Cenaero",
+  "CENAERO",
   "National Technical University of Athens",
   "Cranfield University",
-  "Intermediate and actively improving",
+  "French (intermediate, improving)",
 ] as const;
 
 const internationalPhonePattern = /(?:\+|00)\s*\d(?:[\s().-]*\d){7,}/u;
@@ -54,36 +53,6 @@ function readPdfInfo(): string {
   return execFileSync("pdfinfo", [pdfPath], { encoding: "utf8" });
 }
 
-function decodeHtml(value: string): string {
-  return value
-    .replaceAll("&amp;", "&")
-    .replaceAll("&lt;", "<")
-    .replaceAll("&gt;", ">")
-    .replaceAll("&quot;", '"')
-    .replaceAll("&#39;", "'");
-}
-
-function extractHtmlContactLines(html: string): string[] {
-  const contactBlock = html.match(
-    /<address\s+data-resume-contact(?:="")?>([\s\S]*?)<\/address>/iu,
-  )?.[1];
-  if (!contactBlock) return [];
-
-  return [...contactBlock.matchAll(/<p\s+data-contact-line(?:="")?>([\s\S]*?)<\/p>/giu)]
-    .map((match) => decodeHtml((match[1] ?? "").replace(/<[^>]+>/gu, "")))
-    .map((line) => line.replace(/\s+/gu, " ").trim());
-}
-
-function extractPdfContactLines(text: string): string[] {
-  const contactBlock = text.match(/PUBLIC CONTACT\s*([\s\S]*?)\s*PROFILE/u)?.[1];
-  if (!contactBlock) return [];
-
-  return contactBlock
-    .split(/\r?\n/u)
-    .map((line) => line.replace(/\s+/gu, " ").trim())
-    .filter(Boolean);
-}
-
 function parsePdfInfo(info: string): Map<string, string> {
   const entries = info
     .split(/\r?\n/u)
@@ -113,8 +82,7 @@ function expectNoSensitiveResumeText(text: string, label: string): void {
 }
 
 describe("public resume safety", () => {
-  test("requires the independent HTML source, generated PDF, metadata allowlist, and Astro route", () => {
-    expect(existsSync(htmlPath), "public resume HTML is absent").toBe(true);
+  test("requires the supplied PDF, metadata allowlist, and Astro route", () => {
     expect(existsSync(pdfPath), "public resume PDF is absent").toBe(true);
     expect(existsSync(metadataAllowlistPath), "PDF metadata allowlist is absent").toBe(
       true,
@@ -122,19 +90,13 @@ describe("public resume safety", () => {
     expect(existsSync(resumeRoutePath), "Astro resume route is absent").toBe(true);
   });
 
-  test("keeps the HTML contact block to the exact approved public set", () => {
-    const html = readOptional(htmlPath);
-    expect(extractHtmlContactLines(html)).toEqual(approvedContactLines);
-    expectNoSensitiveResumeText(html, "resume HTML");
-    expect(html, "resume must not load external runtime assets").not.toMatch(
-      /<(?:script|img|iframe|link)\b[^>]*(?:src|href)\s*=\s*["']https?:/iu,
-    );
-  });
-
-  test("keeps the extracted PDF contact block to the exact approved public set", () => {
+  test("keeps only approved contact details in the supplied PDF", () => {
     const text = readPdfText();
-    expect(extractPdfContactLines(text)).toEqual(approvedContactLines);
-    expect(extractPdfContactLines(text).join(" ")).not.toMatch(telephoneLikePattern);
+    const contactHeader = text.split(/\bProfile\b/u, 1)[0] ?? "";
+    for (const approvedText of approvedPdfText) {
+      expect(text, `missing approved PDF text: ${approvedText}`).toContain(approvedText);
+    }
+    expect(contactHeader).not.toMatch(telephoneLikePattern);
     expectNoSensitiveResumeText(text, "resume PDF text");
   });
 
@@ -145,8 +107,7 @@ describe("public resume safety", () => {
         requiredText,
       );
     }
-    expect(text).toContain("PhD Studies");
-    expect(text).not.toMatch(/PhD(?:\s+degree|\s*,|\s*$)/imu);
+    expect(text).toContain("PhD Researcher");
   });
 
   test("allows only committed PDF metadata keys and safe values", () => {

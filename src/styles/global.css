@@ -1045,14 +1045,11 @@
 
   .timeline {
     display: grid;
-    gap: var(--space-4);
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .timeline-entry {
-    display: grid;
-    align-content: start;
-    gap: var(--space-5);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     padding: 0;
@@ -1065,10 +1062,6 @@
     margin-top: 0;
   }
 
-  .timeline-entry[open] {
-    grid-column: 1 / -1;
-  }
-
   .timeline-entry:hover,
   .education-entry:hover {
     border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
@@ -1077,10 +1070,11 @@
 
   .timeline-summary {
     display: grid;
-    min-height: 16rem;
+    min-height: 0;
     cursor: pointer;
     align-content: start;
-    gap: var(--space-5);
+    gap: var(--space-8);
+    grid-template-columns: minmax(11rem, 0.28fr) minmax(0, 1fr) auto;
     padding: clamp(var(--space-6), 2.5vw, var(--space-8));
     list-style: none;
   }
@@ -1101,10 +1095,13 @@
 
   .timeline-summary .entry-summary {
     display: block;
+    margin-top: var(--space-2);
+    font-size: 1rem;
+    line-height: 1.65;
   }
 
   .timeline-toggle {
-    align-self: end;
+    align-self: start;
     color: var(--accent);
     font-family: var(--font-mono);
     font-size: 0.72rem;
@@ -1123,11 +1120,7 @@
 
   .timeline-detail {
     border-top: 1px solid var(--border);
-    padding: 0 clamp(var(--space-6), 2.5vw, var(--space-8)) var(--space-8);
-  }
-
-  .timeline-detail > h3 {
-    margin-top: var(--space-8);
+    padding: var(--space-8) clamp(var(--space-6), 2.5vw, var(--space-8)) var(--space-10);
   }
 
   .timeline-meta p:last-child {
@@ -1136,15 +1129,11 @@
     font-weight: 650;
   }
 
-  .entry-summary {
-    margin-top: var(--space-3);
-    font-size: 1.05rem;
-  }
-
   .entry-contribution {
-    margin-top: var(--space-5);
+    max-width: 78ch;
     border-left: 2px solid var(--accent);
     padding-left: var(--space-4);
+    line-height: 1.7;
   }
 
   .entry-contribution strong,
@@ -1159,24 +1148,26 @@
     text-transform: uppercase;
   }
 
-  .timeline-content h4 {
-    margin-top: var(--space-6);
+  .timeline-detail h4 {
+    margin-top: var(--space-8);
     color: var(--text);
     font-size: 0.95rem;
   }
 
-  .timeline-content ul {
+  .timeline-detail ul {
     display: grid;
-    gap: var(--space-2);
+    max-width: 86ch;
+    gap: var(--space-3);
     margin-top: var(--space-5);
     padding-left: var(--space-5);
+    line-height: 1.65;
   }
 
-  .timeline-content li::marker {
+  .timeline-detail li::marker {
     color: var(--accent);
   }
 
-  .timeline-content .focus-list,
+  .timeline-detail .focus-list,
   .education-focus-list {
     display: flex;
     flex-wrap: wrap;
@@ -1628,6 +1619,17 @@
 
     .timeline-entry {
       gap: var(--space-4);
+    }
+
+    .timeline-summary {
+      gap: var(--space-4);
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .timeline-toggle {
+      display: flex;
+      min-height: 2.75rem;
+      align-items: center;
     }
 
     .principles-grid {

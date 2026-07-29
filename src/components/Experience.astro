@@ -31,7 +31,6 @@ const { entries } = Astro.props;
             <span class="timeline-toggle" aria-hidden="true">Details</span>
           </summary>
           <div class="timeline-detail">
-            <h3>{entry.role}</h3>
             <p class="entry-contribution"><strong>Contribution</strong>{entry.contribution}</p>
             <ul class="focus-list" role="list" aria-label={`${entry.role} focus areas`}>
               {entry.focusAreas.map((focus) => <li>{focus}</li>)}
