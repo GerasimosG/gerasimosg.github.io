@@ -956,6 +956,16 @@
     }
   }
 
+  @media (max-width: 52rem) {
+    .desktop-navigation {
+      display: none;
+    }
+
+    .mobile-navigation {
+      display: block;
+    }
+  }
+
   @media (max-width: 47.5rem) {
     html {
       scroll-padding-top: 5rem;

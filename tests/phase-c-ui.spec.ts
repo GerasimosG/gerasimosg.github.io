@@ -46,6 +46,14 @@ test.describe("Phase C responsive and accessible interface", () => {
     expect(dimensions.height).toBeLessThanOrEqual(dimensions.lineHeight * 1.2);
   });
 
+  test("uses the compact navigation before tablet labels can wrap", async ({ page }) => {
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.goto("/");
+
+    await expect(page.locator("header .desktop-navigation")).toBeHidden();
+    await expect(page.locator("header details.mobile-navigation > summary")).toBeVisible();
+  });
+
   test("offers a named, keyboard-operable native mobile navigation", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
