@@ -53,4 +53,17 @@ const { technicalProfile } = Astro.props;
       ))}
     </dl>
   </div>
+
+  <div class="adaptability-panel">
+    <p class="eyebrow">Adaptability</p>
+    <h3>New domain, same discipline.</h3>
+    <dl class="adaptability-list">
+      {technicalProfile.adaptability.map((item) => (
+        <div>
+          <dt>{item.title}</dt>
+          <dd>{item.description}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
 </aside>

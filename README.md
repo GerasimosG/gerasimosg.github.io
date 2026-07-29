@@ -1,6 +1,6 @@
 # Gerasimos Giachos Portfolio
 
-A static Astro portfolio for public, sanitised professional content. The site uses a dark editorial visual system with warm typography, restrained lime/aqua accents, layered technical surfaces, and responsive card layouts. It ships without client-side JavaScript, analytics, cookies, or third-party runtime requests.
+A static Astro portfolio for public, sanitised professional content. The site uses a compact dark editorial system with warm typography, restrained lime/aqua accents, horizontal profile and experience grids, native transitions, and an evidence-grounded adaptability profile. It ships without client-side JavaScript, analytics, cookies, or third-party runtime requests.
 
 ## Content architecture
 

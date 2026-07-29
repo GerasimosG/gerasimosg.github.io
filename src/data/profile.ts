@@ -41,28 +41,28 @@ export const contact: Contact = {
     {
       title: "ML for physical systems",
       description:
-        "End-to-end modelling pipelines where physics baselines, learned residual dynamics, time-aware validation, and operational hand-off are first-class concerns — not an afterthought bolted onto a notebook.",
+        "A physics baseline, a learned model where it helps, time-aware validation, and a hand-off that works outside the original notebook.",
     },
     {
       title: "Digital-twin architecture",
       description:
-        "Hybrid twins that separate measured inputs, deterministic physics, offline-learned dynamics, online-updated states, and auditable maintenance outputs. I design these so each layer can be tested independently.",
+        "Hybrid twins with clear boundaries between measurements, physics, learned dynamics, online state updates, and maintenance outputs. Each layer should be testable on its own.",
     },
     {
       title: "Optimisation tooling",
       description:
-        "LP/MIP models with solver-agnostic cores, unit commitment, market clearing, storage dispatch, and backtesting engines — built so domain logic stays clean and the solver can be swapped by configuration.",
+        "LP/MIP models for market clearing, unit commitment, storage dispatch, and backtesting, with domain logic kept separate from the solver.",
     },
     {
       title: "Agentic engineering workflows",
       description:
-        "I use repository-aware coding agents, test-driven development, CI/CD pipelines, and automated verification gates as force multipliers — treating them as tools to be directed, configured, and validated, not as black-box oracles.",
+        "Repository-aware coding agents, test-driven development, CI, and automated checks. Useful tools, directed and verified like any other part of the engineering stack.",
     },
   ],
   introduction:
-    "I look for problems where the physics matters and the result needs to hold up beyond a notebook. My strongest contributions come from connecting measured data, validated models, software boundaries, and rigorous testing into something an engineer can actually use.",
+    "I am most useful when the physics matters, the data is imperfect, and the result has to work beyond a notebook. I connect measurements, models, software, and testing into something another engineer can inspect and use.",
   firstMessageNote:
-    ": tell me about a physical system you need to model, a dataset you need to make sense of, or an optimisation problem where the constraints are real. I'll ask about the physics, the data boundaries, and what \"good enough\" actually looks like before suggesting any approach.",
+    ": share the system, the data you have, and the decision the work needs to support. I will start with the constraints and what “good enough” means before reaching for a method.",
   provenanceIds: ["PROFILE-PUBLIC-001", "EXP-CV-001"],
 };
 
@@ -82,6 +82,7 @@ export interface Profile {
   methods: readonly string[];
   coreStack: readonly string[];
   capabilities: readonly { title: string; description: string }[];
+  adaptability: readonly { title: string; description: string }[];
   about: readonly string[];
   personalNote: PersonalNote;
   workingPrinciples: readonly WorkingPrinciple[];
@@ -93,7 +94,7 @@ export const profile: Profile = {
   role: "Data Scientist & ML Engineer",
   headline: "Machine-learning systems grounded in physics, validated against measurement.",
   summary:
-    "I build end-to-end pipelines where the physics baseline, learned model, validation protocol, and operational boundary are equally first-class — spanning energy-market optimisation, digital twins for turbomachinery and PV, compressible-flow modelling, and time-series forecasting.",
+    "My work spans energy-market optimisation, digital twins for PV and turbomachinery, and reacting-flow models. Sometimes the right answer is an optimisation model or a 1D solver; sometimes it is a neural state-space model. I learn the domain, choose the tool that fits, and stay with the problem through validation and delivery.",
 
   domains: [
     "Energy markets & optimisation",
@@ -153,13 +154,36 @@ export const profile: Profile = {
     },
   ],
 
+  adaptability: [
+    {
+      title: "Across domains",
+      description:
+        "The subject changes — electricity markets, PV assets, compressor networks, reacting flows — but the useful questions stay familiar: what is measured, what is constrained, and what would make the result wrong?",
+    },
+    {
+      title: "Across model families",
+      description:
+        "I move between first-principles equations, optimisation, statistics, and deep learning. I do not force each new problem into the method I happened to use last.",
+    },
+    {
+      title: "Across toolchains",
+      description:
+        "I work in Python, C++, Fortran, and MATLAB, and connect commercial simulation tools when that is where the useful model already lives.",
+    },
+    {
+      title: "Across project stages",
+      description:
+        "I can start with untidy telemetry or a legacy solver and carry the work through experiments, validation, tests, and a hand-off another engineer can use.",
+    },
+  ],
+
   about: [
-    "I move between first-principles simulation (CFD, 1D thermo-fluid networks, combustion kinetics) and data-driven modelling (forecasting, Gaussian Processes, Bayesian optimisation, deep learning) and choose whichever one actually fits the problem. My training sits across three fields — mechanical engineering, thermal power, and machine learning — with doctoral research on data-driven modelling of complex reacting flows.",
-    "What I care about is whether the result holds up against measurement. A PV digital twin running at R² = 0.98 on live data. A surrogate-and-optimisation study that cut a fuel-burn metric by 0.6 %. An aero-engine performance tool I made about 60 % faster. A market-clearing library with 642 tests and a 95 % coverage gate. I test as I go, keep everything in Git, and write things down so the next person is not stuck.",
+    "My route into machine learning ran through mechanical engineering and thermal power, so I am comfortable on both sides of a problem: the physical model and the data around it. I have worked with CFD, 1D thermo-fluid networks, combustion kinetics, forecasting, surrogate models, optimisation, and deep learning. The method changes; the standard of evidence does not.",
+    "I care about whether the result survives contact with measurement and with the next engineer. That has meant a PV digital twin at R² = 0.98 on live data, a surrogate study that reduced a fuel-burn metric by 0.6 %, an aero-engine tool made about 60 % faster, and a market library protected by 642 tests and a 95 % coverage gate. I test while I build, keep the reasoning visible, and leave a trail someone else can follow.",
   ],
 
   personalNote: {
-    text: "Beyond the work: I love arthouse films and series, support Olympiacos, and spent years as an amateur footballer — the kind of years that leave a real physical toll. I also build my own training-science tools (hybrid ODE and neural models for heart rate and pacing) and wrote a personal Android training app in Kotlin and Jetpack Compose.",
+    text: "I love arthouse films and series, support Olympiacos, and spent years as an amateur footballer. That interest in training also became a technical side project: hybrid ODE and neural models for heart rate and pacing, plus a personal Android app built with Kotlin and Jetpack Compose.",
     provenanceIds: ["PERSONAL-USER-001"],
   },
 

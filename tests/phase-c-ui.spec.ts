@@ -38,6 +38,7 @@ test.describe("Phase C responsive and accessible interface", () => {
     await page.goto("/");
 
     await expect(page.locator(".capability-list > div")).toHaveCount(4);
+    await expect(page.locator(".adaptability-list > div")).toHaveCount(4);
     await expect(page.locator(".timeline-entry .entry-contribution")).toHaveCount(3);
     await expect(page.locator(".timeline-entry .focus-list li")).toHaveCount(14);
     await expect(page.locator(".education-entry .education-focus-list li")).toHaveCount(15);
