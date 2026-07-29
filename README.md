@@ -39,4 +39,4 @@ PLAYWRIGHT_CHROMIUM_PATH=/usr/bin/chromium npm run verify
 
 `npm run lighthouse` performs three mobile runs and fails unless the median category scores are at least 0.95, median LCP is below 2.5 seconds, and median CLS is below 0.1.
 
-No deployment workflow or Git remote is configured during local implementation.
+Production deploys from `main` through GitHub Actions to [gerasimosg.github.io](https://gerasimosg.github.io/).
