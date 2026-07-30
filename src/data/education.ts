@@ -25,7 +25,7 @@ export const education: readonly EducationEntry[] = [
       "High-dimensional flow-dataset analysis",
     ],
     selectedWork:
-      ": developed an automated a priori feature-selection pipeline that identifies the most informative input variables for dimensionality reduction — avoiding the black-box compression of applying PCA or autoencoders to all available variables. Built physics-augmented data-driven frameworks for 0D plasma flows where conservation-law constraints act as regularisers. Extended the methods into practical H₂/NG combustion-screening workflows for feasibility and stability-limit assessment.",
+      "An automated a priori feature-selection pipeline identifies the most informative inputs before dimensionality reduction, avoiding the black-box compression of applying PCA or autoencoders to every available variable. Physics-augmented models for 0D plasma flows use conservation-law constraints as regularisers. The same methods extend into H₂/NG combustion screening for feasibility and stability-limit assessment.",
     provenanceIds: ["PHD-CV-001", "PHD-USER-001"],
   },
   {
@@ -42,7 +42,7 @@ export const education: readonly EducationEntry[] = [
       "Combustion & thermal-power systems",
     ],
     selectedWork:
-      ": built GP and neural-network surrogates and used Bayesian optimisation to identify turbofan design parameters yielding a 0.6 % flight-mission fuel-burn reduction. Accelerated the TurbomatchOpti aero-engine performance tool by approximately 60 %. Executed UltraFan mission simulations to within approximately 3 % error. Completed with Distinction (1:1) and a tuition scholarship.",
+      "Gaussian Process and neural-network surrogates supported Bayesian optimisation of turbofan design parameters, yielding a 0.6 % flight-mission fuel-burn reduction. TurbomatchOpti workflow changes reduced runtime by approximately 60 %, while UltraFan mission simulations remained within approximately 3 % of reference data. The degree was completed with Distinction (1:1) and a tuition scholarship.",
     provenanceIds: ["UNI-CV-001", "EXP-CV-001"],
   },
   {
@@ -59,7 +59,7 @@ export const education: readonly EducationEntry[] = [
       "Statistics & experimental methods",
     ],
     selectedWork:
-      ": diploma thesis (10/10) used Isight and EA.SY for multi-disciplinary optimisation of an aircraft propulsion system across mission constraints, achieving approximately 0.6 % fuel-burn reduction. Strong foundation in numerical methods, statistics, and scientific programming established across a rigorous five-year engineering curriculum.",
+      "The diploma thesis (10/10) used Isight and EA.SY for multidisciplinary optimisation of an aircraft propulsion system across mission constraints, achieving approximately 0.6 % fuel-burn reduction. The five-year engineering curriculum established a strong foundation in numerical methods, statistics, and scientific programming.",
     provenanceIds: ["UNI-CV-001", "EXP-CV-001"],
   },
 ];

@@ -10,6 +10,7 @@ A static Astro portfolio for public, sanitised professional content. The site us
 - The public résumé uses the supplied one-page Research Engineer CV design, with the phone number removed for the public site.
 - Project disclosures start closed to keep the initial render light; every case study remains available by pointer and keyboard without JavaScript.
 - Non-project sections pair short summaries with contribution detail, focus areas, selected work, concrete working practices, and contact context.
+- Labelled narratives read as standalone sentences, without dangling colons or repetitive “Built…” openings.
 - Public content audits reject private source locators, unapproved links, unsupported proof claims, and résumé privacy leaks in both source and generated output.
 
 ## Toolchain

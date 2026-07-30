@@ -30,7 +30,7 @@ export const experience: readonly ExperienceEntry[] = [
     highlights: [
       "Modelled and redrew an Altitude Ground Test Facility's pipe systems in FreeCAD and wrote a 1D HLLC compressible-flow solver in Python and C++ that couples pipe networks, valves (K-loss, orifice/Cv/Kv, actuator dynamics), and compressor maps into a single transient-capable simulation — validated against higher-fidelity CFD and reference data.",
       "Integrated Simcenter Amesim, EcosimPro/PROOSIS, and Modelon into Python ML workflows for Digital Twin development — running systematic DOE/sensitivity studies, parameter estimation, and test–simulation correlation across toolchains to catch environment-specific assumptions.",
-      "Built SLURM-based HPC validation campaigns with job arrays, per-case logging, restart logic, and automatic comparison outputs — running 8 operating points × 3 mesh resolutions with convergence tracking and result-quality checks.",
+      "SLURM job arrays, per-case logging, restart logic, and automatic comparisons supported HPC validation across 8 operating points × 3 mesh resolutions, with convergence tracking and result-quality checks.",
       "Developed Gaussian Process and neural-network surrogate models for rapid design-space exploration, enabling Bayesian optimisation and what-if analysis at a fraction of full-simulation cost.",
       "Member of the time-series forecasting and reinforcement-learning sub-teams — researching and implementing state-of-the-art methods and sharing modelling and validation practice across the group.",
       "Completed Simcenter Amesim 1D System Simulation (one-week vendor course, 2023) and MathWorks Customizing Simscape Components (writing custom 1D physical components, 2024–2025).",
@@ -57,7 +57,7 @@ export const experience: readonly ExperienceEntry[] = [
       "Engineered PV and wind forecasting pipelines with XGBoost and Variational Mode Decomposition, Bayesian hyperparameter optimisation, and calibrated prediction intervals — benchmarked against LSTM, TCN, Seq2Seq, and Transformer architectures with strictly causal cross-validation.",
       "Implemented rain-triggered state resets, drift and staleness gates, and a maintenance-triage layer that converts persistent underperformance and latent-state trajectories into ranked, auditable inspection candidates.",
       "Replicated the hybrid-twin framework on a second PV subsystem with different tilt, DC capacity, and instrumentation — confirming the architecture transfers across assets with a gain above 50 W.",
-      "Built Python/Cantera combustion-screening workflows for H₂/NG blending feasibility assessment — including stability and safety screening, non-ideal corrections, and operating-envelope evaluation.",
+      "Python/Cantera combustion-screening workflows covered H₂/NG blending feasibility, stability and safety checks, non-ideal corrections, and operating-envelope evaluation.",
     ],
     provenanceIds: ["EXP-CV-001", "PV-REPORT-001"],
   },
@@ -78,7 +78,7 @@ export const experience: readonly ExperienceEntry[] = [
     highlights: [
       "Accelerated the TurbomatchOpti simulation workflow by approximately 60 % through algorithmic enhancement and automation — restructuring the evaluation pipeline to remove redundant recomputation and parallelise independent cases.",
       "Executed high-fidelity UltraFan mission simulations with approximately 3 % error against reference data, supporting industry-linked aero-engine performance projects.",
-      "Built Gaussian Process and neural-network surrogates and used Bayesian optimisation to identify turbofan design parameters yielding a 0.6 % flight-mission fuel-burn reduction.",
+      "Gaussian Process and neural-network surrogates fed a Bayesian optimisation loop that identified turbofan design parameters yielding a 0.6 % flight-mission fuel-burn reduction.",
     ],
     provenanceIds: ["EXP-CV-001", "UNI-CV-001"],
   },

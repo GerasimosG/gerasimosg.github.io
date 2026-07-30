@@ -62,7 +62,7 @@ export const contact: Contact = {
   introduction:
     "I am most useful when the physics matters, the data is imperfect, and the result has to work beyond a notebook. I connect measurements, models, software, and testing into something another engineer can inspect and use.",
   firstMessageNote:
-    ": share the system, the data you have, and the decision the work needs to support. I will start with the constraints and what “good enough” means before reaching for a method.",
+    "Share the system, the data you have, and the decision the work needs to support. I will start with the constraints and what “good enough” means before reaching for a method.",
   provenanceIds: ["PROFILE-PUBLIC-001", "EXP-CV-001"],
 };
 
@@ -336,7 +336,7 @@ export type FooterSource = {
 
 export const footerSource: FooterSource = {
   label: "Source",
-  text: "Built with Astro. Source available on GitHub.",
+  text: "Astro site. Source available on GitHub.",
   url: "https://github.com/GerasimosG/gerasimosg.github.io",
   entries: [
     {

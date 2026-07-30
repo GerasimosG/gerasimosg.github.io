@@ -175,6 +175,16 @@ describe("public content contract", () => {
       expectNonEmpty(entry.selectedWork, `${entry.programme}: selected work`);
     }
 
+    const labelledNarratives = [
+      contact.firstMessageNote,
+      ...education.map((entry) => entry.selectedWork),
+      ...experience.flatMap((entry) => entry.highlights),
+    ];
+    for (const narrative of labelledNarratives) {
+      expect(narrative).not.toMatch(/^\s*:/u);
+      expect(narrative).not.toMatch(/^Built\b/u);
+    }
+
     expect(contact.collaborationAreas.length, "collaboration areas").toBeGreaterThanOrEqual(3);
     for (const area of contact.collaborationAreas) {
       expectNonEmpty(area.title, "collaboration-area title");
